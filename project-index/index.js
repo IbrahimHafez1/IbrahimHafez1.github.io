@@ -19,7 +19,7 @@ function showProject(activeTab) {
 function selectProject(tab) {
   showProject(tab);
   // Keep the project directory in view as readers move between records.
-  if (location.hash !== tab.hash) history.replaceState(null, '', tab.hash);
+  if (location.hash !== tab.hash) history.pushState(null, '', tab.hash);
 }
 
 directory.setAttribute('role', 'tablist');
@@ -55,18 +55,24 @@ tabs.forEach((tab, index) => {
       default: return;
     }
     event.preventDefault();
+    // Arrow keys explore the list. Enter or Space opens the focused project.
+    tab.tabIndex = -1;
+    tabs[destination].tabIndex = 0;
     tabs[destination].focus();
-    selectProject(tabs[destination]);
+  });
+});
+directory.addEventListener('focusout', event => {
+  if (directory.contains(event.relatedTarget)) return;
+  tabs.forEach(tab => {
+    tab.tabIndex = tab.getAttribute('aria-selected') === 'true' ? 0 : -1;
   });
 });
 function restoreProject() {
-  const tab = tabs.find(candidate => candidate.hash === location.hash);
-  if (tab) {
-    showProject(tab);
-  } else {
-    document.title = portfolioTitle;
-  }
+  const linkedTab = tabs.find(candidate => candidate.hash === location.hash);
+  const activeTab = linkedTab || tabs[0];
+  showProject(activeTab);
+  if (!linkedTab) document.title = portfolioTitle;
+  if (tabs.includes(document.activeElement)) activeTab.focus({ preventScroll: true });
 }
-showProject(tabs[0]);
 restoreProject();
 window.addEventListener('hashchange', restoreProject);

@@ -87,3 +87,4 @@
 .hero .hero-role{color:var(--cream);font-size:clamp(21px,2vw,31px);line-height:1.25;margin:0 0 14px}
 .featured-fix{display:inline-block;color:var(--lilac);font-size:14px;line-height:1.5;text-decoration:underline;text-underline-offset:3px;margin-bottom:16px}
 .case-links{display:flex;flex-wrap:wrap;gap:6px 20px}
+.hero-case-link{display:inline-block;margin-top:16px;color:var(--cream);font-size:14px;line-height:1.5;text-decoration:underline;text-underline-offset:4px}
