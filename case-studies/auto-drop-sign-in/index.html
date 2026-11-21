@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1a1023">
+  <title>The six-second sign-in at Auto Drop | Ibrahim Hafez</title>
+  <meta name="description" content="How profiling a slow Node.js login led Ibrahim Hafez to legacy bcrypt hashes and a migration that brought Auto Drop sign-in below one second.">
+  <link rel="canonical" href="https://ibrahimhafez.pages.dev/case-studies/auto-drop-sign-in/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The six-second sign-in at Auto Drop">
+  <meta property="og:site_name" content="Ibrahim Hafez">
+  <meta property="og:description" content="A backend performance case study on profiling bcrypt and migrating password hashes at the next successful login.">
+  <meta property="og:url" content="https://ibrahimhafez.pages.dev/case-studies/auto-drop-sign-in/">
+  <meta property="og:image" content="https://ibrahimhafez.pages.dev/assets/previews/motion-index.jpg">
+  <meta property="og:image:alt" content="Ibrahim Hafez’s backend engineering portfolio">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="stylesheet" href="/relay/style.css">
+  <link rel="stylesheet" href="article.css">
+</head>
+<body>
+  <a class="skip" href="#article">Skip to case study</a>
+  <header class="wrap">
+    <a class="wordmark" href="/"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Ibrahim Hafez</a>
+    <a class="return" href="/#autodrop">← Auto Drop project</a>
+  </header>
+  <main id="article">
+    <article>
+      <div class="wrap opening">
+        <div class="case-label">Auto Drop <span>/</span> Performance engineering</div>
+        <h1>The six-second<br><em>sign-in.</em></h1>
+        <p>A merchant signing in to Auto Drop could spend about six seconds waiting for the login request to finish. I profiled the login path and found that older accounts carried the cost of an earlier bcrypt configuration.</p>
+        <p class="byline">Ibrahim Hafez · Backend software engineer · 2024–2025</p>
+      </div>
+      <section class="timing" aria-labelledby="latency-title"><div class="wrap timing-inner">
+        <h2 id="latency-title">Login latency</h2>
+        <div class="measurement"><span>Before</span><b>~6 s</b><span aria-hidden="true" class="bar before"></span></div>
+        <div class="measurement"><span>After</span><b>&lt;1 s</b><span aria-hidden="true" class="bar after"></span></div>
+      </div></section>
+      <div class="wrap narrative">
+        <section><h2>The diagnosis</h2><div>
+          <p>I traced the time spent inside the login request. Most of it was in <code>bcrypt.compare</code> for accounts with a high cost factor in their stored hash. That setting determines how much work bcrypt repeats every time it checks the password.</p>
+        </div></section>
+        <section><h2>The change</h2><div>
+          <p>I migrated each affected account on its next successful sign-in. The existing hash still verified the submitted password. Once verification succeeded, I hashed that same password with a bcrypt cost factor of 10 and stored the replacement.</p>
+          <p>This timing mattered. A stored bcrypt hash cannot be converted into a new hash of the original password by changing its cost field. Successful authentication provided the password needed for the update, and the merchant kept using the same credentials.</p>
+        </div></section>
+        <section><h2>The result</h2><div>
+          <p>Login time fell from about six seconds to under one second. Each account paid the legacy verification cost on the login that migrated it. Later sign-ins used its new hash.</p>
+        </div></section>
+      </div>
+    </article>
+  </main>
+  <footer class="case-footer"><div class="wrap"><a href="/#autodrop">← Back to the Auto Drop project</a><a href="/">Portfolio home ↗</a></div></footer>
+</body>
+</html>

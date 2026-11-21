@@ -5,7 +5,7 @@
   min-height:0;
   padding-block:26px 30px;
 }
-.hero h1{font-size:clamp(64px,6.8vw,108px);margin:16px 0 17px}
+.hero h1{font-size:clamp(64px,6.8vw,108px);margin:16px 0 10px}
 .hero p{max-width:530px;font-size:clamp(15px,1.25vw,18px);line-height:1.5;margin-bottom:17px}
 .hero figure{justify-self:center;width:min(100%,390px)}
 .hero figure img{width:100%;max-height:350px;object-fit:contain}
@@ -25,7 +25,7 @@
 #tabs i{color:var(--lilac)}
 #tabs a:hover{background:#31213c}
 #tabs .tab-copy{display:block;font-size:clamp(17px,1.6vw,25px);font-weight:600;line-height:1.05;letter-spacing:-.05em}
-#tabs small{display:block;margin-top:5px;font-size:9px;color:var(--muted);text-transform:none;letter-spacing:.02em}
+#tabs small{display:block;margin-top:5px;font-size:11px;color:var(--muted);text-transform:none;letter-spacing:.02em}
 #tabs .tab-arrow{margin-left:auto;font-size:19px;color:var(--lilac)}
 #tabs [aria-selected=true]{background:var(--lilac);color:var(--ink);border-color:var(--lilac)}
 #tabs [aria-selected=true] i,#tabs [aria-selected=true] small,#tabs [aria-selected=true] .tab-arrow{color:var(--ink)}
@@ -71,7 +71,9 @@
   #tabs a{min-height:40px;padding:8px 6px;gap:7px}
   #tabs .tab-copy{font-size:clamp(12px,3.3vw,17px);line-height:1.2;letter-spacing:-.03em}
   #tabs i{font-size:9px}
-  #tabs small,#tabs .tab-arrow{display:none}
+  #tabs small{font-size:10px;line-height:1.35}
+  #tabs .tab-arrow{display:none}
+  .hero h1 em{display:block}
   .record-cover{min-height:143px}
   .record-title{width:73%;padding:17px}
   .record-heading{font-size:9px;gap:4px}
@@ -81,3 +83,7 @@
   .case-content>p{font-size:15px}
 }
 @media(max-width:360px){.hero figure{top:23px;width:32%}.hero h1{font-size:51px}}
+
+.hero .hero-role{color:var(--cream);font-size:clamp(21px,2vw,31px);line-height:1.25;margin:0 0 14px}
+.featured-fix{display:inline-block;color:var(--lilac);font-size:14px;line-height:1.5;text-decoration:underline;text-underline-offset:3px;margin-bottom:16px}
+.case-links{display:flex;flex-wrap:wrap;gap:6px 20px}
