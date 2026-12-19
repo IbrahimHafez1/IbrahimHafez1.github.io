@@ -1,0 +1,25 @@
+name: Weekly upstream contribution count
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * 1"
+permissions:
+  contents: read
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Combine indexed merges with previously verified pull requests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate -X GET search/issues -f 'q=author:IbrahimHafez1 is:pr is:merged is:public -org:loadwise-dev -user:IbrahimHafez1' -F per_page=100 --jq '.items[] | {url:.html_url,title:.title,merged:.pull_request.merged_at}' > indexed.jsonl
+          jq -s 'add | unique_by(.url) | sort_by(.merged) | reverse' contributions/merged.json <(jq -s . indexed.jsonl) > refreshed.json
+          echo "Merged upstream PRs: $(jq length refreshed.json)" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: upstream-contributions
+          path: refreshed.json

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>When a failed command returned success · Ibrahim Hafez</title><meta content="A missing config file exposed a mismatch between a warning and the process exit code." name="description"/>
+<style>@font-face{font-family:Instrument;src:url("../../assets/instrument-sans.woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Plex;src:url("../../assets/plex-mono.woff2");font-display:swap}
+body{background:#1a1023;color:#f8f1ec;font:19px/1.65 Instrument,Segoe UI,sans-serif;margin:0}
+main{width:min(89%,700px);margin:auto;padding-bottom:64px}
+nav,footer{padding:24px 0;font-size:16px}
+nav{display:flex;justify-content:space-between;border-bottom:1px solid #564758;margin-bottom:clamp(40px,7vw,82px)}
+footer{border-top:1px solid #564758;margin-top:40px}
+a{color:#c8a6ff;text-underline-offset:4px}
+a:hover,small{color:#ff875a}
+small{font:14px Plex,monospace;text-transform:uppercase;letter-spacing:.075em}
+h1,h2{line-height:1.08;letter-spacing:-.05em;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,68px);margin:12px 0 34px}
+h2{font-size:clamp(26px,4vw,32px);margin:38px 0 14px}
+p{color:#e3d7e4;margin:0 0 18px}
+code{font: .84em Plex,monospace;color:#e2caff;overflow-wrap:anywhere}
+</style><script>try{document.documentElement.classList.toggle('light',localStorage.getItem('ibrahim-theme')==='light')}catch{}</script>
+<style>
+html.light{--ink:#fff8f0;--cream:#25122f;--orange:#aa360c;--lilac:#683496;--muted:#544356;--line:#c3acbc}
+.light body{color-scheme:light;background:#fff8f0;color:#25122f}
+.light :is(small,dt,p,code){color:#544356}
+.light :is(main a strong,output,dd,nav a,article a,footer a){color:#683496}
+.light :is(em,h2,small,.technologies,a:hover){color:#aa360c}
+.light :is(input,select){background:#fffdf9;color:#25122f}
+.light .cover img{mix-blend-mode:normal;background:#1a1023;border-radius:18px}
+.light .timing,.light .timing :is(p,small){color:#fff8f0}
+h1,dd,main a{overflow-wrap:anywhere}
+</style>
+<link href="../../favicon.svg" rel="icon" type="image/svg+xml"/><link href="../../favicon.ico" rel="icon" sizes="32x32"/><link href="../../apple-touch-icon.png" rel="apple-touch-icon"/><link href="https://ibrahimhafez1.github.io/notes/playwright/" rel="canonical"/><meta content="https://ibrahimhafez1.github.io/notes/playwright/" property="og:url"/><meta content="article" property="og:type"/><meta content="When a failed command returned success · Ibrahim Hafez" property="og:title"/><meta content="A missing config file exposed a mismatch between a warning and the process exit code." property="og:description"/><meta content="https://ibrahimhafez1.github.io/assets/previews/motion-index.jpg" property="og:image"/><meta content="summary_large_image" name="twitter:card"/></head>
+<body><main><nav><a href="../../index.html#writing">← Writing</a> Ibrahim Hafez</nav>
+<article><small>Playwright</small><h1>When a failed command returned success</h1><p>Point Playwright’s <code>launch-server</code> command at a missing configuration file. The server can’t start. Yet with Node running in <code>--unhandled-rejections=warn</code> mode, the process could exit with status zero.</p>
+<h2>What a script sees</h2>
+<p>A developer watching the terminal could spot the warning. A build script checking the exit code would see success and move on, leaving the next step to discover that the server was missing.</p>
+<p>I reported the failure in <a href="https://github.com/microsoft/playwright/issues/44433">issue #44433</a>. The upstream fix routed the rejected startup promise through the CLI’s existing error handler. That preserved the original error and set the exit status to 1.</p>
+<h2>Test from the caller’s perspective</h2>
+<p>The regression test runs the command in a child process. That matters because a test that only checks whether the launch function rejects could pass both before and after the fix. The parent process gets to check the actual exit code.</p></article>
+<footer><a href="https://github.com/microsoft/playwright/pull/44451">Playwright pull request #44451 →</a></footer></main></body></html>

@@ -1,56 +1,472 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="#1a1023" name="theme-color"/><meta content="Backend systems and open-source tools by Ibrahim Hafez, including Loadwise, a local code checker for JavaScript and TypeScript." name="description"/><title>Ibrahim Hafez | Backend Software Engineer</title><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"><link href="relay/style.css" rel="stylesheet"/><link href="motion-index/style.css" rel="stylesheet"/><script defer="" src="project-index/index.js"></script><link href="https://ibrahimhafez1.github.io/" rel="canonical"/><meta content="website" property="og:type"/><meta content="Ibrahim Hafez" property="og:site_name"/><meta content="Ibrahim Hafez | Backend Software Engineer" property="og:title"/><meta content="Backend systems and open-source tools by Ibrahim Hafez, including Loadwise, a local code checker for JavaScript and TypeScript." property="og:description"/><meta content="https://ibrahimhafez1.github.io/" property="og:url"/><meta content="https://ibrahimhafez1.github.io/assets/previews/motion-index.jpg" property="og:image"/><meta property="og:image:width" content="1185"/><meta property="og:image:height" content="622"/><meta property="og:image:type" content="image/jpeg"/><meta content="Ibrahim Hafez | Backend Software Engineer — portfolio preview" property="og:image:alt"/><meta content="summary_large_image" name="twitter:card"/></head><body id="top">
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="#1a1023" name="theme-color"/><meta content="Backend systems and open-source tools by Ibrahim Hafez, including Loadwise, a local code checker for JavaScript and TypeScript." name="description"/><title>Ibrahim Hafez | Backend Software Engineer</title><script>try{if(localStorage.getItem('ibrahim-theme')==='light')document.documentElement.classList.add('light')}catch{}</script><link href="assets/portfolio-36b40d5a22.css" rel="stylesheet"/><style>.view-picker{display:flex;background:#efe6ed;border-bottom:1px solid #d5c5cf;padding-inline:clamp(4px,2vw,25px)}
+.view-picker button{background:none;border:0;border-bottom:3px solid transparent;color:#5e4b5f;cursor:pointer;padding:15px clamp(5px,1.4vw,20px) 12px;font:inherit;font-size:clamp(12px,2.9vw,15px);font-weight:600}
+.view-picker button[aria-pressed=true]{color:#211128;border-color:var(--tint);background:#fcf6ef}
+.view-picker button:hover{color:#211128;background:#fff9}
+.view-picker button:focus-visible,.landing-shot:focus-visible{outline:2px solid #642d84;outline-offset:-2px}
+.view-panel[hidden]{display:none}
+.view-panel>p{max-width:62ch;line-height:1.55;font-size:16px;margin:0}
+.architecture-map,.mock-screen ul{list-style:none;margin:0;padding:0}
+.architecture-map{display:flex;align-items:center;gap:10px;background:#24152e;color:#fff9f3;padding:18px 14px;border-radius:9px}
+.architecture-map li{flex:1;text-align:center;position:relative;font:13px/1.4 var(--mono)}
+.architecture-map li+li:before{content:"→";position:absolute;left:-12px;color:var(--accent)}
+.landing-shot{display:block;text-decoration:none;color:#532f6e}
+.landing-shot span,.mock-label{display:block;font:12px/1.5 var(--mono);margin-bottom:12px}
+.landing-shot:hover span{text-decoration:underline}
+.landing-shot img{display:block;width:100%;height:auto;border:1px solid #d7c6d5;border-radius:10px}
+.mock-screen{background:white;border:1px solid #d9cdd9;border-radius:12px;overflow:hidden}
+.mock-screen>div,.mock-screen li{display:flex;align-items:center;gap:12px;padding:16px}
+.mock-screen>div{justify-content:space-between;background:#24152e;color:white;flex-wrap:wrap}
+.mock-screen strong{font-size:19px}
+.mock-screen small{color:var(--accent)}
+.mock-screen li{border-top:1px solid #efe8ef;font-size:14px}
+.mock-screen code{font:12px var(--mono);color:#695370;min-width:22%}
+.mock-screen b{margin-left:auto;font-size:12px;border-radius:5px;padding:5px 8px;color:#40294b;background:#efe5f9}
+@container (max-width:490px){
+.architecture-map{flex-direction:column;gap:24px}
+.architecture-map li+li:before{content:"↓";top:-21px;left:50%;transform:translateX(-50%)}
+.mock-screen li{display:grid;grid-template-columns:1fr auto;gap:6px;padding:12px}
+.mock-screen code{grid-column:1/-1}
+}
+@media(max-width:480px){.view-picker button{flex:auto}}
+.architecture-map{margin-bottom:18px}
+</style><style>
+.lw-demo{border:1px solid var(--line);border-radius:12px;margin:22px 0;background:var(--ink);color:var(--cream);overflow:hidden}
+.lw-demo .lw-bar,.lw-demo .lw-controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.lw-demo .lw-bar{padding:10px 14px;justify-content:space-between;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--lilac) 5%,transparent)}
+.lw-demo .lw-tag{color:#d5c7d6;font:12px var(--mono)}
+.lw-demo button{background:transparent;color:var(--cream);border:1px solid transparent;padding:7px 10px;border-radius:6px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.lw-demo button:hover,.lw-demo button:focus-visible{border-color:var(--lilac)}
+.lw-demo button[aria-pressed=true]{background:var(--lilac);color:var(--ink)}
+.lw-demo .lw-log{padding:16px 18px;font:clamp(12px,1.1vw,14px)/1.75 var(--mono);overflow-wrap:anywhere;white-space:pre-wrap;min-height:10em}
+.lw-demo .lw-log b{font-weight:400;color:var(--lilac)}
+.lw-demo .lw-log em{color:#ff905f;font:inherit;letter-spacing:normal}
+</style><style>#source summary{cursor:pointer;list-style:none}#source summary::-webkit-details-marker{display:none}#source details[open] .arrow{transform:rotate(45deg)}#source .pr-note{margin:0 12px 24px 39px;line-height:1.55}#source .pr-note a{color:var(--purple);display:block;margin-top:9px;font-weight:600}</style><style>#writing{padding-top:clamp(60px,7vw,105px)}
+#writing em,.note-row i{color:var(--orange)}
+.note-row{display:grid;grid-template-columns:18% 1fr auto;gap:1rem;align-items:center;padding:26px 0;border-top:1px solid var(--line)}
+.note-row span{font:13px var(--mono);color:var(--lilac);text-transform:uppercase}
+.note-row i{font:28px var(--mono)}
+.note-row h3{font-size:clamp(22px,2.1vw,32px);letter-spacing:-.04em;margin:0}
+.note-row p{color:var(--muted);margin:7px 0 0;line-height:1.5}
+.note-row:hover h3{color:var(--lilac)}
+@media(max-width:680px){.note-row{grid-template-columns:1fr auto;gap:10px}.note-row i{grid-area:1/2}.note-row div{grid-column:1/-1}}
+</style><style>.project-tools:not([hidden]){display:flex;align-items:center;gap:7px;margin-top:12px}
+.project-tools button,#jump-menu button{background:none;color:var(--cream);border:1px solid var(--line);border-radius:8px;min-height:38px;min-width:38px;cursor:pointer;font:17px var(--mono)}
+.project-tools button:last-child{font-size:12px;padding:0 10px}
+.project-tools kbd{color:var(--muted);font:10px var(--mono)}
+.project-tools button:hover,#jump-menu button:hover,#jump-menu button:focus{border-color:var(--lilac);color:var(--lilac)}
+.project-meter{flex:1;display:flex;gap:3px;align-items:center;justify-content:center}
+.project-meter i{height:4px;border-radius:4px;background:var(--line);flex:1;max-width:18px}
+.project-meter i.current{background:var(--orange)}
+.records{position:relative}
+.records .leaving-project{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:5;background:var(--ink)}
+#jump-menu{background:var(--ink);color:var(--cream);border:1px solid var(--line);padding:14px;border-radius:16px;width:min(92vw,490px);margin:auto;box-sizing:border-box}
+#jump-menu::backdrop{background:#120a1ac7}
+#jump-menu>div:first-child{display:flex;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+#jump-menu input{min-width:0;flex:1;background:none;border:none;color:inherit;font:inherit;font-size:16px;padding:8px}
+#jump-menu input::placeholder{color:var(--muted)}
+.jump-results{height:min(50dvh,370px);overflow:auto;padding-top:8px}
+#jump-menu .jump-results button{display:flex;width:100%;align-items:center;justify-content:space-between;padding:10px;border-color:transparent;font:inherit}
+#jump-menu .jump-results button:is(:focus,:hover){background:color-mix(in srgb,var(--lilac) 10%,transparent)}
+.jump-results small{font:11px var(--mono);color:var(--muted)}
+@media(max-width:980px){.project-tools:not([hidden]){margin:7px 0;gap:10px}.project-tools button{min-height:42px;min-width:42px}}
+@media(prefers-reduced-motion:no-preference){
+html:not(.paused) .record-cover:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 36%,#fff2 50%,transparent 64%);transform:translateX(-100%);z-index:3}
+html:not(.paused) .record-cover.onscreen:before{animation:project-glint 1.1s ease-out both}
+@keyframes project-glint{to{transform:translateX(100%)}}
+}
+</style><style>.wordmark img{width:34px;height:34px}
+#overview{background:none;border:1px solid var(--line);color:var(--cream);padding:9px 14px;font-weight:550;font-size:14px;border-radius:7px}
+#overview:hover{border-color:var(--lilac);color:var(--lilac)}
+#brief{width:min(92vw,600px);max-height:86dvh;overflow:auto;padding:clamp(18px,3vw,38px);border:1px solid var(--line);border-radius:18px;color:var(--cream);background:radial-gradient(ellipse at 100% 0%,#ad79ed25,transparent 45%),var(--ink);box-shadow:0 18px 75px #10051c50}
+#brief::backdrop{background:#10051bba}
+.brief-head,.brief-actions{display:flex;align-items:center;gap:18px}
+.brief-head{font:12px var(--mono);letter-spacing:.075em;color:var(--lilac);text-transform:uppercase;justify-content:space-between;margin-bottom:18px}
+.brief-head button{background:none;border:1px solid var(--line);border-radius:50%;font:24px/1 Instrument;color:var(--cream);width:36px;height:36px}
+#brief h2{font-size:clamp(36px,6vw,60px)}
+#brief h2 em{color:var(--orange)}
+#brief p{font-size:20px;margin:10px 0 24px}
+#brief dl{display:grid;grid-template-columns:28% 1fr;margin:0 0 22px}
+#brief dd,#brief dt{border-top:1px solid var(--line);padding:13px 0;margin:0;line-height:1.4}
+#brief dt{color:var(--muted);font-size:14px}
+#brief dd a{color:var(--lilac)}
+.brief-actions{flex-wrap:wrap;font-weight:600;font-size:15px}
+.brief-actions a:first-child{background:var(--orange);color:var(--ink);padding:13px 16px;border-radius:7px}
+#brief a:hover{text-decoration:underline}
+header.wrap{gap:10px}header nav{gap:clamp(13px,1.65vw,24px)}
+@media(max-width:1050px){
+header.wrap{flex-wrap:wrap;height:auto;gap:5px 12px;padding:11px 0 0}
+header.wrap nav{order:5;width:100%;justify-content:space-between;gap:6px;margin:0}
+header #overview{margin-left:auto}header #theme{margin:0}
+}
+@media(max-width:520px){
+header.wrap{gap:6px}
+.wordmark img{width:26px;height:26px}
+.wordmark{gap:6px;font-size:17px}
+header #overview{padding:7px 8px;font-size:12px}
+header #motion,header #theme{width:30px;height:30px}
+header nav a{font-size:clamp(11px,3.2vw,14px)}
+#brief dl{display:block}
+#brief dt{padding:9px 0 1px;font-size:12px}
+#brief dd{padding:3px 0 9px;border:0;font-size:15px}
+.brief-actions{gap:11px;font-size:13px}
+}
+@media(max-width:415px){
+header nav a{min-height:35px}
+header.wrap nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0;text-align:center}
+header.wrap nav a{justify-content:center;font-size:13px}
+header.wrap #overview{font-size:0}
+header.wrap #overview:after{content:'Overview';font-size:12px}
+}
+@media(max-width:350px){.wordmark{font-size:15px}header.wrap{column-gap:4px}}
+</style><link as="font" crossorigin="" href="assets/instrument-sans.woff2" rel="preload" type="font/woff2"/><link as="font" crossorigin="" href="assets/plex-mono.woff2" rel="preload" type="font/woff2"/><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://ibrahimhafez1.github.io/", "mainEntity": {"@type": "Person", "name": "Ibrahim Hafez", "jobTitle": "Backend Software Engineer", "url": "https://ibrahimhafez1.github.io/", "sameAs": ["https://github.com/IbrahimHafez1", "https://www.linkedin.com/in/ibrahim-hafez-923307254/"], "knowsAbout": ["TypeScript", "NestJS", "PostgreSQL", "Multi-tenant SaaS"]}}</script><link href="favicon.svg" rel="icon" type="image/svg+xml"/><link href="favicon.ico" rel="icon" sizes="32x32"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><link href="https://ibrahimhafez1.github.io/" rel="canonical"/><meta content="https://ibrahimhafez1.github.io/" property="og:url"/><meta content="website" property="og:type"/><meta content="Ibrahim Hafez | Backend Software Engineer" property="og:title"/><meta content="Backend systems and open-source tools by Ibrahim Hafez, including Loadwise, a local code checker for JavaScript and TypeScript." property="og:description"/><meta content="https://ibrahimhafez1.github.io/assets/previews/motion-index.jpg" property="og:image"/><meta content="summary_large_image" name="twitter:card"/></head><body id="top"><div aria-hidden="true" id="progress"></div>
 <a class="skip" href="#work">Skip to work</a>
-<header class="wrap"><a class="wordmark" href="#top"><span aria-hidden="true" class="bars"><i></i><i></i><i></i></span>Ibrahim Hafez</a><nav aria-label="Portfolio"><a href="#work">Work</a><a href="#career">Experience</a><a href="#source">Open source</a><a href="#contact">Contact</a></nav></header>
-<main><section class="wrap hero"><div class="hero-copy"><div class="label"><i class="lamp"></i> BASED IN EGYPT</div><h1>Ibrahim <em>Hafez</em></h1><p class="hero-role">Backend Software Engineer</p><p>I owned four client backends at Taqdum and built a dental SaaS around my own clinic workflow. I work in TypeScript, NestJS, and PostgreSQL.</p><a class="featured-fix" href="https://github.com/Automattic/mongoose/pull/16640">My Mongoose fix for writes lost on transaction retry <span aria-hidden="true">↗</span></a><div class="hero-actions"><a class="pill" href="#work">View my projects</a><a class="cv-link" download="" href="assets/Ibrahim-Hafez-CV.pdf">Download CV ↓</a></div><a class="hero-case-link" href="/case-studies/auto-drop-sign-in/">How I cut sign-in from ~6 seconds to under 1 <span aria-hidden="true">→</span></a></div><figure><img alt="Sculptural loop of ribbed orange and violet signal ribbons" height="840" src="relay/relay.webp" width="930"/></figure></section>
-<section class="wrap work" id="work"><div class="explorer-heading"><h2>Project <em>index.</em></h2><span>07 projects</span></div><div class="system-layout"><div class="catalog"><nav aria-label="Choose a project" id="tabs">
-<a href="#intelladent" id="tab-intelladent"><i>01</i><span class="tab-copy">Intelladent<small>Managing access across clinics</small></span><span aria-hidden="true" class="tab-arrow">›</span></a>
-<a href="#simbel" id="tab-simbel"><i>02</i><span class="tab-copy">Simbel AI<small>Resuming interrupted campaigns</small></span><span aria-hidden="true" class="tab-arrow">›</span></a>
-<a href="#autodrop" id="tab-autodrop"><i>03</i><span class="tab-copy">Auto Drop<small>Fixing a token refresh race</small></span><span aria-hidden="true" class="tab-arrow">›</span></a>
-<a href="#masrmart" id="tab-masrmart"><i>04</i><span class="tab-copy">MasrMart<small>Protecting seller payouts</small></span><span aria-hidden="true" class="tab-arrow">›</span></a>
-<a href="#pupilera" id="tab-pupilera"><i>05</i><span class="tab-copy">Pupilera Admissions<small>Finding schools despite typos</small></span><span aria-hidden="true" class="tab-arrow">›</span></a>
-<a href="#cooking" id="tab-cooking"><i>06</i><span class="tab-copy">The Cooking School<small>Preventing double bookings</small></span><span aria-hidden="true" class="tab-arrow">›</span></a>
-<a href="#loadwise" id="tab-loadwise"><i>07</i><span class="tab-copy">Loadwise<small>Finding bugs with static analysis</small></span><span aria-hidden="true" class="tab-arrow">›</span></a></nav></div><div class="records">
-<article class="record" id="intelladent"><div class="record-cover"><div class="record-title"><div class="record-heading"><span class="mark">P-01</span><span>Healthcare / Founder</span></div><h3>Intelladent</h3><p class="subtitle">One dental platform, multiple clinics</p></div><img alt="" class="case-art" height="500" src="project-index/art/intelladent.webp" width="960"/></div><div class="case-content">
-<p>As founder and full-stack developer, I built Intelladent around the workflow I knew as a dentist. Organizations manage subscriptions across clinics, while granular roles control staff access to patient and operations records.</p>
-<dl class="metrics"><div><dt>HTTP route handlers</dt><dd>609</dd></div><div><dt>API tests passed in CI</dt><dd>19,516</dd></div></dl>
-<h4>Engineering notes</h4><p>I moved reminders and treatment follow-ups into background jobs. When an appointment opens, waitlist promotion can fill the slot. Notification preferences determine which channels carry each update.</p><p class="technologies">NestJS · Next.js · PostgreSQL · Redis</p><a class="visit" href="https://intelladent.com/">Visit Intelladent ↗</a>
-</div></article><article class="record" id="simbel"><div class="record-cover"><div class="record-title"><div class="record-heading"><span class="mark">P-02</span><span>AI SaaS / Freelance</span></div><h3>Simbel AI</h3><p class="subtitle">Resumable, tenant-scoped AI campaigns</p></div><img alt="" class="case-art" height="500" loading="lazy" src="project-index/art/simbel.webp" width="960"/></div><div class="case-content">
-<p>I rebuilt the campaign backend in NestJS while the original Python service continued serving customers. I scoped requests to each organization and client, then tested the isolation across tenants. The replacement was serving customers at handover.</p>
-<dl class="metrics"><div><dt>HTTP route handlers</dt><dd>189</dd></div><div><dt>Test cases at handover</dt><dd>480</dd></div></dl>
-<h4>Engineering notes</h4><p>A partial unique index prevents duplicate campaign starts. BullMQ workers can pause and resume between stages. Redis tracks provider cooldowns for fallback routing, and each model call records tokens and cost.</p><p class="technologies">NestJS · BullMQ · pgvector · Redis</p><a class="visit" href="https://simbel.ai/">Visit Simbel AI ↗</a>
-</div></article><article class="record" id="autodrop"><div class="record-cover"><div class="record-title"><div class="record-heading"><span class="mark">P-03</span><span>Commerce / Integrations</span></div><h3>Auto Drop</h3><p class="subtitle">Reliable supplier and storefront sync</p></div><img alt="" class="case-art" height="500" loading="lazy" src="project-index/art/autodrop.webp" width="960"/></div><div class="case-content">
-<p>I owned four supplier and storefront integrations for a year. AliExpress lacked webhooks, so I used rate-limited polling to keep catalogs, prices, and stock current.</p>
-<dl class="metrics"><div><dt>Provider APIs</dt><dd>4</dd></div><div><dt>Sign-in after hash migration</dt><dd>&lt;1s</dd></div></dl>
-<h4>Engineering notes</h4><p>Multiple app instances could refresh the same store token at once. Serializing refreshes with a database lock protected the credentials.</p><p class="technologies">Node.js · MongoDB · Webhooks · WebSockets</p><div class="case-links"><a class="visit" href="/case-studies/auto-drop-sign-in/">How I cut sign-in from ~6 seconds to under 1 →</a><a class="visit" href="https://autodrop.me/">Visit Auto Drop ↗</a></div>
-</div></article><article class="record" id="masrmart"><div class="record-cover"><div class="record-title"><div class="record-heading"><span class="mark">P-04</span><span>Marketplace / Side project</span></div><h3>MasrMart</h3><p class="subtitle">Storefronts and seller payouts</p></div><img alt="" class="case-art" height="500" loading="lazy" src="project-index/art/masrmart.webp" width="960"/></div><div class="case-content">
-<p>I built an Arabic and English marketplace for Egyptian sellers, with individual storefronts, subscriptions, and a ledger for commissions and payouts.</p>
-<dl class="metrics"><div><dt>API routes</dt><dd>452</dd></div><div><dt>Interface languages</dt><dd>2</dd></div></dl>
-<h4>Engineering notes</h4><p>Order-time price snapshots preserve what a buyer agreed to pay. PostgreSQL advisory locks coordinate ledger updates, while replay checks protect manual payment proofs.</p><p class="technologies">NestJS · Prisma · PostgreSQL · Next.js</p><a class="visit" href="https://masrmart.com/">Visit MasrMart ↗</a>
-</div></article><article class="record" id="pupilera"><div class="record-cover"><div class="record-title"><div class="record-heading"><span class="mark">P-05</span><span>Education / Taqdum</span></div><h3>Pupilera Admissions</h3><p class="subtitle">School applications and intake</p></div><img alt="" class="case-art" height="500" loading="lazy" src="project-index/art/pupilera.webp" width="960"/></div><div class="case-content">
-<p>I built the Admissions backend for families, schools, and platform administrators. It supports school discovery, application review, interviews, and academic-year intake.</p>
-<dl class="metrics"><div><dt>Jest tests passed in release CI</dt><dd>4,250</dd></div><div><dt>API languages</dt><dd>2</dd></div></dl>
-<h4>Engineering notes</h4><p>I indexed normalized names with PostgreSQL pg_trgm for typo-tolerant Arabic and English search. For release, exact-commit CI gates check migrations and end-to-end workflows against PostgreSQL.</p><p class="technologies">NestJS · PostgreSQL · TypeORM</p><a class="visit" href="https://pupilera.com/">Visit Pupilera ↗</a>
-</div></article><article class="record" id="cooking"><div class="record-cover"><div class="record-title"><div class="record-heading"><span class="mark">P-06</span><span>Bookings / Taqdum</span></div><h3>The Cooking School</h3><p class="subtitle">Course booking and checkout</p></div><img alt="" class="case-art" height="500" loading="lazy" src="project-index/art/cooking.webp" width="960"/></div><div class="case-content">
-<p>I built the backend behind classes and retail sales, from reserving a seat and collecting installments to issuing invoices, refunds, and Arabic certificates.</p>
-<dl class="metrics"><div><dt>HTTP route handlers</dt><dd>329</dd></div><div><dt>Payment gateway</dt><dd>Kashier</dd></div></dl>
-<h4>Engineering notes</h4><p>I put the booking conflict check under a row lock so two checkouts competing for a place cannot both pass the same check. Signed Kashier webhooks supply payment updates. The backend also handles installments and refunds.</p><p class="technologies">NestJS · MariaDB · Drizzle</p><a class="visit" href="https://thecookingschooleg.com/">Visit The Cooking School ↗</a>
-</div></article><article class="record" id="loadwise"><div class="record-cover"><div class="record-title"><div class="record-heading"><span class="mark">P-07</span><span>Developer tools / Open source</span></div><h3>Loadwise</h3><p class="subtitle">Local static analysis for JavaScript and TypeScript</p></div></div><div class="case-content">
-<p>I built Loadwise to catch bugs that are easy to miss in review, from repeated database queries to promises that lose errors. Run <code>npx loadwise check</code> in a project to see each finding at the source line. It also runs as an editor language server, an MCP server for coding agents, and a GitHub Action.</p>
-<dl class="metrics"><div><dt>Rules across five checkers</dt><dd>488</dd></div><div><dt>Upstream fixes from its findings</dt><dd>3</dd></div></dl>
-<h4>Engineering notes</h4><p>Loadwise flagged an unhandled promise in Playwright’s server launcher. A child-process test showed why it mattered: under Node’s warning mode, a failed startup could exit successfully. Playwright’s automation reproduced the failure and the fix was merged. Two more findings led Outline to batch its membership lookups and stop blocking the event loop during OAuth.</p><p class="technologies">TypeScript · Node.js · Static analysis</p><div class="case-links"><a class="visit" href="https://www.npmjs.com/package/loadwise">View Loadwise on npm ↗</a><a class="visit" href="https://github.com/loadwise-dev/loadwise">Source on GitHub ↗</a><a class="visit" href="https://loadwise.mintlify.app/">Documentation ↗</a><a class="visit" href="https://github.com/microsoft/playwright/pull/44451">Playwright fix ↗</a><a class="visit" href="https://github.com/outline/outline/pull/14903">Outline fix ↗</a></div>
-</div></article></div></div></section>
-<section class="oss" id="source"><div class="wrap oss-layout"><div><p class="label">OPEN SOURCE</p><h2>Down to<br/>the <em>driver.</em></h2></div><div><p class="oss-intro">I fixed bugs that could silently delete relationships, skip database writes, or lose replies during shutdown.</p>
-<a href="https://github.com/typeorm/typeorm/pull/12711"><span><small>TYPEORM / #12711</small>Prevent batch saves from deleting unloaded many-to-many links</span><b aria-hidden="true">↗</b></a>
-<a href="https://github.com/Automattic/mongoose/pull/16640"><span><small>MONGOOSE / #16640</small>Restore pending writes before a retried transaction commits</span><b aria-hidden="true">↗</b></a>
-<a href="https://github.com/nestjs/nest/pull/18535"><span><small>NESTJS / #18535</small>Finish sending Kafka replies before shutting down the producer</span><b aria-hidden="true">↗</b></a>
-<a href="https://github.com/IbrahimHafez1#merged-open-source-contributions"><span>View all 22 merged contributions on GitHub</span><b aria-hidden="true">↗</b></a></div></div></section>
-<section class="wrap career" id="career"><div class="section-head"><h2>Experience<em>.</em></h2><a class="textlink" download="" href="assets/Ibrahim-Hafez-CV.pdf">Download CV ↓</a></div>
-<div class="role"><strong>Taqdum</strong><p>Sole backend owner for four client products across education, course booking, and retail.</p><span>Oct 2025 — present</span></div>
-<div class="role"><strong>EndahQR</strong><p>Full-stack delivery for a QR-to-WhatsApp platform with durable queues and a bilingual dashboard.</p><span>May — Aug 2026</span></div>
-<div class="role"><strong>Simbel AI</strong><p>Freelance backend engineer for a multi-tenant marketing AI platform.</p><span>Jun — Jul 2026</span></div>
-<div class="role"><strong>Auto Drop</strong><p>Backend integrations for Saudi merchants, suppliers, and storefronts.</p><span>Oct 2024 — Oct 2025</span></div>
-<div class="role"><strong>Nugttah</strong><p>REST APIs and MongoDB schemas for loyalty points and pickup ordering.</p><span>Jun 2023 — Mar 2024</span></div></section>
-</main><footer id="contact"><div class="wrap"><p class="label">EGYPT / REMOTE WITH EU &amp; GULF OVERLAP</p><h2>Let’s <em>connect.</em></h2><a class="email" href="mailto:ibrahimhafez24@gmail.com">ibrahimhafez24@gmail.com ↗</a><div class="foot"><span>Ibrahim Hafez</span><a href="https://github.com/IbrahimHafez1">GitHub ↗</a><a href="https://linkedin.com/in/ibrahim-hafez-923307254">LinkedIn ↗</a><a href="#top">Back to top ↑</a></div></div></footer></body></html>
-
+<header class="wrap"><a class="wordmark" href="#top"><img alt="" height="34" src="favicon.svg" width="34"/>Ibrahim Hafez</a><nav aria-label="Portfolio"><a href="#work">Work</a><a href="#play">Lab</a><a href="#source">Open source</a><a href="#writing">Writing</a><a href="#career">Experience</a><a href="#contact">Contact</a></nav><button aria-controls="brief" aria-haspopup="dialog" id="overview" type="button">Quick overview</button><button aria-label="Switch to light theme" id="theme" title="Switch to light theme"><svg fill="none" height="19" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" viewbox="0 0 24 24" width="19"><g class="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"></path></g><path class="moon" d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"></path></svg></button><button aria-label="Pause animations" hidden="" id="motion" title="Pause animations"></button></header>
+<main><section class="wrap hero"><div class="hero-copy"><div class="label"><i class="lamp"></i> Egypt • Remote</div><h1>Ibrahim <em>Hafez</em></h1><p class="hero-role">Backend Software Engineer</p><p>I build backends for multi-tenant SaaS, payments and developer tools with TypeScript, NestJS and PostgreSQL.</p><div class="hero-actions"><a class="pill" href="#work">View projects ↓</a><a class="cv-link" download="Ibrahim-Hafez-CV.pdf" href="assets/Ibrahim-Hafez-CV.pdf">Download CV ↓</a><button class="quiet" id="viewcv">Preview CV</button></div></div><figure><img alt="Sculptural loop of ribbed orange and violet signal ribbons" decoding="async" fetchpriority="high" height="1024" src="assets/art-c9635e1118.webp" width="1024"/><div aria-hidden="true" class="ring"><i></i></div><div aria-hidden="true" class="glint"></div></figure><a class="hint" href="#work">Explore my work ↓</a></section>
+<nav aria-label="Highlights" class="wrap highlights">
+<a href="case-studies/auto-drop-sign-in/index.html"><strong>~6s → &lt;1s</strong> Auto Drop sign-in <b>↗</b></a>
+<a href="#source"><strong>30</strong> Merged contributions <b>↓</b></a>
+<a href="#loadwise"><strong>3</strong> Fixes from Loadwise findings <b>↓</b></a>
+</nav>
+<section class="wrap work" id="work"><div class="explorer-heading"><h2>Selected <em>work.</em></h2><span>07 projects</span></div><div class="system-layout"><div class="catalog"><nav aria-label="Choose a project" id="tabs">
+<a href="#intelladent" id="tab-intelladent"><i>01</i><span class="tab-copy">Intelladent<small>Managing access across clinics</small></span><span aria-hidden="true" class="tab-arrow">›</span></a><a href="#loadwise" id="tab-loadwise"><i>02</i><span class="tab-copy">Loadwise<small>Finding bugs with static analysis</small></span><span aria-hidden="true" class="tab-arrow">›</span></a><a href="#simbel" id="tab-simbel"><i>03</i><span class="tab-copy">Simbel AI<small>Resuming interrupted campaigns</small></span><span aria-hidden="true" class="tab-arrow">›</span></a><a href="#autodrop" id="tab-autodrop"><i>04</i><span class="tab-copy">Auto Drop<small>Fixing a token refresh race</small></span><span aria-hidden="true" class="tab-arrow">›</span></a><a href="#masrmart" id="tab-masrmart"><i>05</i><span class="tab-copy">MasrMart<small>Protecting seller payouts</small></span><span aria-hidden="true" class="tab-arrow">›</span></a><a href="#pupilera" id="tab-pupilera"><i>06</i><span class="tab-copy">Pupilera Admissions<small>Finding schools despite typos</small></span><span aria-hidden="true" class="tab-arrow">›</span></a><a href="#cooking" id="tab-cooking"><i>07</i><span class="tab-copy">The Cooking School<small>Preventing double bookings</small></span><span aria-hidden="true" class="tab-arrow">›</span></a></nav>
+<div class="project-tools" hidden="">
+<button aria-label="Previous project" title="Previous project" type="button">←</button>
+<div class="project-meter"></div>
+<button aria-label="Next project" title="Next project" type="button">→</button>
+<button aria-controls="jump-menu" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" type="button">Find <kbd>Ctrl K</kbd></button>
+</div>
+</div><div class="records">
+<article class="record" id="intelladent"><div class="record-cover"><div class="record-title"><div class="record-heading"><span class="mark">P-01</span><span>Healthcare / Founder</span></div><h3>Intelladent</h3><p class="subtitle">Managing access across clinics</p></div><img alt="" class="case-art" decoding="async" height="640" loading="lazy" src="assets/intelladent-63147be8bb.webp" width="640"/><svg aria-hidden="true" class="waves" preserveaspectratio="none" viewbox="0 0 980 135"><path d="M0 60 C160 140 240 -60 425 65 S680 90 980 15"></path><path d="M0 61 C160 136 240 -52 425 66 S680 84 980 20"></path><path d="M0 62 C160 132 240 -44 425 67 S680 78 980 25"></path><path d="M0 63 C160 128 240 -36 425 68 S680 72 980 30"></path><path d="M0 64 C160 124 240 -28 425 69 S680 66 980 35"></path><path d="M0 65 C160 120 240 -20 425 70 S680 60 980 40"></path><path d="M0 66 C160 116 240 -12 425 71 S680 54 980 45"></path><path d="M0 67 C160 112 240 -4 425 72 S680 48 980 50"></path><path d="M0 68 C160 108 240 4 425 73 S680 42 980 55"></path><path d="M0 69 C160 104 240 12 425 74 S680 36 980 60"></path><path d="M0 70 C160 100 240 20 425 75 S680 30 980 65"></path><path d="M0 71 C160 96 240 28 425 76 S680 24 980 70"></path><path d="M0 72 C160 92 240 36 425 77 S680 18 980 75"></path><path d="M0 73 C160 88 240 44 425 78 S680 12 980 80"></path><path d="M0 74 C160 84 240 52 425 79 S680 6 980 85"></path><path d="M0 75 C160 80 240 60 425 80 S680 0 980 90"></path><path d="M0 76 C160 76 240 68 425 81 S680 -6 980 95"></path><path d="M0 77 C160 72 240 76 425 82 S680 -12 980 100"></path><path d="M0 78 C160 68 240 84 425 83 S680 -18 980 105"></path></svg></div><div aria-label="Intelladent views" class="view-picker" role="group"><button aria-controls="intelladent-view-0" aria-pressed="true" type="button">Overview</button><button aria-controls="intelladent-view-1" aria-pressed="false" type="button">Architecture</button><button aria-controls="intelladent-view-2" aria-pressed="false" type="button">Product preview</button></div><div class="case-content"><div class="view-panel" id="intelladent-view-0"><p>As founder and full-stack developer, I built Intelladent around the workflow I knew as a dentist. Organizations manage subscriptions across clinics, while granular roles control staff access to patient and operations records.</p><dl class="metrics"><div><dt>HTTP route handlers</dt><dd>609</dd></div><div><dt>API tests passed in CI</dt><dd>19,516</dd></div></dl></div><div class="view-panel" hidden="" id="intelladent-view-1"><ol class="architecture-map"><li>Clinic request</li><li>Staff permissions</li><li>Patient records</li></ol><div class="case-flow">
+<div aria-label="Explore the engineering decisions" role="group"><button aria-controls="intelladent-step-0" aria-pressed="true" type="button"><span>Challenge</span>Organization</button><button aria-controls="intelladent-step-1" aria-pressed="false" type="button"><span>Decision</span>Role check</button><button aria-controls="intelladent-step-2" aria-pressed="false" type="button"><span>Result</span>Clinic access</button></div>
+<div aria-live="polite"><p id="intelladent-step-0">An organization needs one subscription across multiple clinics. Staff access still depends on the work each person does.</p><p hidden="" id="intelladent-step-1">I used granular staff roles to control access to patient records and clinic operations.</p><p hidden="" id="intelladent-step-2">An organization can manage its subscription centrally while assigning different permissions to its staff.</p></div>
+</div><details class="engineering-notes"><summary>Engineering notes</summary><p>I moved reminders and treatment follow-ups into background jobs. When an appointment opens, waitlist promotion can fill the slot. Notification preferences determine which channels carry each update.</p></details></div><div class="view-panel" hidden="" id="intelladent-view-2"><a class="landing-shot" href="assets/intelladent-public.jpg" rel="noopener" target="_blank">
+<span>Public homepage · Open full size ↗</span>
+<img alt="Intelladent homepage" decoding="async" loading="lazy" src="assets/intelladent-public.jpg"/></a></div>
+<p class="technologies">NestJS · Next.js · PostgreSQL · Redis</p><a class="visit" href="https://intelladent.com/">Visit Intelladent ↗</a>
+<a aria-label="Project page for Intelladent" class="visit" href="projects/intelladent/index.html" style="display:block;width:fit-content;margin-top:10px">Project page →</a><button class="copy-project" data-project="intelladent">Copy project link ↗</button></div></article><article class="record" id="loadwise"><div class="record-cover"><div class="record-title"><div class="record-heading"><span class="mark">P-02</span><span>Developer tools / Open source</span></div><h3>Loadwise</h3><p class="subtitle">Local static analysis for JavaScript and TypeScript</p></div><img alt="" class="case-art" decoding="async" height="540" loading="lazy" src="assets/loadwise-5f33f9ce10.webp" width="540"/><svg aria-hidden="true" class="waves" preserveaspectratio="none" viewbox="0 0 980 135"><path d="M0 60 C160 140 240 -60 425 65 S680 90 980 15"></path><path d="M0 61 C160 136 240 -52 425 66 S680 84 980 20"></path><path d="M0 62 C160 132 240 -44 425 67 S680 78 980 25"></path><path d="M0 63 C160 128 240 -36 425 68 S680 72 980 30"></path><path d="M0 64 C160 124 240 -28 425 69 S680 66 980 35"></path><path d="M0 65 C160 120 240 -20 425 70 S680 60 980 40"></path><path d="M0 66 C160 116 240 -12 425 71 S680 54 980 45"></path><path d="M0 67 C160 112 240 -4 425 72 S680 48 980 50"></path><path d="M0 68 C160 108 240 4 425 73 S680 42 980 55"></path><path d="M0 69 C160 104 240 12 425 74 S680 36 980 60"></path><path d="M0 70 C160 100 240 20 425 75 S680 30 980 65"></path><path d="M0 71 C160 96 240 28 425 76 S680 24 980 70"></path><path d="M0 72 C160 92 240 36 425 77 S680 18 980 75"></path><path d="M0 73 C160 88 240 44 425 78 S680 12 980 80"></path><path d="M0 74 C160 84 240 52 425 79 S680 6 980 85"></path><path d="M0 75 C160 80 240 60 425 80 S680 0 980 90"></path><path d="M0 76 C160 76 240 68 425 81 S680 -6 980 95"></path><path d="M0 77 C160 72 240 76 425 82 S680 -12 980 100"></path><path d="M0 78 C160 68 240 84 425 83 S680 -18 980 105"></path></svg><div aria-hidden="true" class="project-fx"><i></i><i></i><i></i></div></div><div aria-label="Loadwise views" class="view-picker" role="group"><button aria-controls="loadwise-view-0" aria-pressed="true" type="button">Overview</button><button aria-controls="loadwise-view-1" aria-pressed="false" type="button">Architecture</button><button aria-controls="loadwise-view-2" aria-pressed="false" type="button">Product preview</button></div><div class="case-content"><div class="view-panel" id="loadwise-view-0"><p>I built Loadwise to catch bugs that are easy to miss in review, from repeated database queries to promises that lose errors. Run <code>npx loadwise check</code> in a project to see each finding at the source line. It also runs as an editor language server, an MCP server for coding agents, and a GitHub Action.</p><dl class="metrics"><div><dt>Rules across five checkers</dt><dd>488</dd></div><div><dt>Upstream fixes from its findings</dt><dd>3</dd></div></dl><div class="lw-demo">
+<div class="lw-bar">
+<div aria-label="Loadwise CLI replay" class="lw-controls" role="group">
+<button aria-controls="lw-scan" aria-pressed="true" type="button">Scan</button>
+<button aria-controls="lw-preview" aria-pressed="false" type="button">Preview fix</button>
+<button aria-controls="lw-verify" aria-pressed="false" type="button">Recheck</button>
+</div><span class="lw-tag">Simulated CLI output</span>
+</div>
+<div aria-atomic="true" aria-live="polite" class="lw-log"><div id="lw-scan"><b>$ npx loadwise check --only perf,rel</b>
+products.ts  <em>array-repeated-membership</em>
+allowed.includes(id) scans the list for each product.
+Performance  1 finding   ·   Reliability  0 findings</div><div hidden="" id="lw-preview"><b>$ npx loadwise fix --only perf</b>
+<b>+ const ids = new Set(allowed)</b>
+<em>- products.filter(({ id }) =&gt; allowed.includes(id))</em>
+<b>+ products.filter(({ id }) =&gt; ids.has(id))</b></div><div hidden="" id="lw-verify"><b>$ npx loadwise fix --apply --only perf</b>
+Applied 1 fix in products.ts
+<b>$ npx loadwise check --only perf,rel</b>
+Performance  0 findings   ·   Reliability  0 findings</div></div>
+</div></div><div class="view-panel" hidden="" id="loadwise-view-1"><ol class="architecture-map"><li>JS / TS files</li><li>Static analysis</li><li>Line diagnostics</li></ol><div class="case-flow">
+<div aria-label="Explore the engineering decisions" role="group"><button aria-controls="loadwise-step-0" aria-pressed="true" type="button"><span>Challenge</span>Source code</button><button aria-controls="loadwise-step-1" aria-pressed="false" type="button"><span>Decision</span>Analysis</button><button aria-controls="loadwise-step-2" aria-pressed="false" type="button"><span>Result</span>Merged fix</button></div>
+<div aria-live="polite"><p id="loadwise-step-0">A failed Playwright server startup could appear successful when Node handled unhandled rejections as warnings.</p><p hidden="" id="loadwise-step-1">Loadwise flagged an unhandled promise in the server launcher. I reproduced the failure with a child-process test.</p><p hidden="" id="loadwise-step-2">Playwright merged the fix. Two more Loadwise findings led to fixes in Outline.</p></div>
+</div><details class="engineering-notes"><summary>Engineering notes</summary><p>Loadwise flagged an unhandled promise in Playwright’s server launcher. A child-process test showed why it mattered: under Node’s warning mode, a failed startup could exit successfully. Playwright’s automation reproduced the failure and the fix was merged. Two more findings led Outline to batch its membership lookups and stop blocking the event loop during OAuth.</p></details></div><div class="view-panel" hidden="" id="loadwise-view-2"><div class="mock-label">Conceptual preview · Sample data</div>
+<div class="mock-screen">
+<div><strong>npx loadwise check</strong><small>Analysis complete</small></div>
+<ul><li><code>src/orders.ts · 28</code><span>Query inside loop</span><b>Review</b></li><li><code>src/server.ts · 14</code><span>Unhandled promise</span><b>Review</b></li><li><code>src/auth.ts · 09</code><span>Blocking call</span><b>Review</b></li></ul></div></div>
+<p class="technologies">TypeScript · Node.js · Static analysis</p><div class="case-links"><a class="visit" href="https://www.npmjs.com/package/loadwise">View Loadwise on npm ↗</a><a class="visit" href="https://github.com/loadwise-dev/loadwise">Source on GitHub ↗</a><a class="visit" href="https://loadwise.mintlify.app/">Documentation ↗</a><a class="visit" href="https://github.com/microsoft/playwright/pull/44451">Playwright fix ↗</a><a class="visit" href="https://github.com/outline/outline/pull/14903">Outline fix ↗</a></div>
+<a aria-label="Project page for Loadwise" class="visit" href="projects/loadwise/index.html" style="display:block;width:fit-content;margin-top:10px">Project page →</a><button class="copy-project" data-project="loadwise">Copy project link ↗</button></div></article><article class="record" id="simbel"><div class="record-cover"><div class="record-title"><div class="record-heading"><span class="mark">P-03</span><span>AI SaaS / Freelance</span></div><h3>Simbel AI</h3><p class="subtitle">Resumable, tenant-scoped AI campaigns</p></div><img alt="" class="case-art" decoding="async" height="540" loading="lazy" src="assets/simbel-5da8852b63.webp" width="540"/><svg aria-hidden="true" class="waves" preserveaspectratio="none" viewbox="0 0 980 135"><path d="M0 60 C160 140 240 -60 425 65 S680 90 980 15"></path><path d="M0 61 C160 136 240 -52 425 66 S680 84 980 20"></path><path d="M0 62 C160 132 240 -44 425 67 S680 78 980 25"></path><path d="M0 63 C160 128 240 -36 425 68 S680 72 980 30"></path><path d="M0 64 C160 124 240 -28 425 69 S680 66 980 35"></path><path d="M0 65 C160 120 240 -20 425 70 S680 60 980 40"></path><path d="M0 66 C160 116 240 -12 425 71 S680 54 980 45"></path><path d="M0 67 C160 112 240 -4 425 72 S680 48 980 50"></path><path d="M0 68 C160 108 240 4 425 73 S680 42 980 55"></path><path d="M0 69 C160 104 240 12 425 74 S680 36 980 60"></path><path d="M0 70 C160 100 240 20 425 75 S680 30 980 65"></path><path d="M0 71 C160 96 240 28 425 76 S680 24 980 70"></path><path d="M0 72 C160 92 240 36 425 77 S680 18 980 75"></path><path d="M0 73 C160 88 240 44 425 78 S680 12 980 80"></path><path d="M0 74 C160 84 240 52 425 79 S680 6 980 85"></path><path d="M0 75 C160 80 240 60 425 80 S680 0 980 90"></path><path d="M0 76 C160 76 240 68 425 81 S680 -6 980 95"></path><path d="M0 77 C160 72 240 76 425 82 S680 -12 980 100"></path><path d="M0 78 C160 68 240 84 425 83 S680 -18 980 105"></path></svg></div><div aria-label="Simbel AI views" class="view-picker" role="group"><button aria-controls="simbel-view-0" aria-pressed="true" type="button">Overview</button><button aria-controls="simbel-view-1" aria-pressed="false" type="button">Architecture</button><button aria-controls="simbel-view-2" aria-pressed="false" type="button">Product preview</button></div><div class="case-content"><div class="view-panel" id="simbel-view-0"><p>I rebuilt the campaign backend in NestJS while the original Python service continued serving customers. I scoped requests to each organization and client, then tested the isolation across tenants. The replacement was serving customers at handover.</p><dl class="metrics"><div><dt>HTTP route handlers</dt><dd>189</dd></div><div><dt>Test cases at handover</dt><dd>480</dd></div></dl></div><div class="view-panel" hidden="" id="simbel-view-1"><ol class="architecture-map"><li>NestJS</li><li>BullMQ workers</li><li>Model providers</li></ol><div class="case-flow">
+<div aria-label="Explore the engineering decisions" role="group"><button aria-controls="simbel-step-0" aria-pressed="true" type="button"><span>Challenge</span>Campaign</button><button aria-controls="simbel-step-1" aria-pressed="false" type="button"><span>Decision</span>Worker queue</button><button aria-controls="simbel-step-2" aria-pressed="false" type="button"><span>Result</span>Resume</button></div>
+<div aria-live="polite"><p id="simbel-step-0">A campaign can pause midway through its stages. Repeating the start request could otherwise launch duplicate work.</p><p hidden="" id="simbel-step-1">I used a partial unique index to prevent duplicate starts and BullMQ to run stages independently.</p><p hidden="" id="simbel-step-2">Workers can resume between stages. The NestJS replacement was serving customers at handover.</p></div>
+</div><details class="engineering-notes"><summary>Engineering notes</summary><p>A partial unique index prevents duplicate campaign starts. BullMQ workers can pause and resume between stages. Redis tracks provider cooldowns for fallback routing, and each model call records tokens and cost.</p></details></div><div class="view-panel" hidden="" id="simbel-view-2"><div class="mock-label">Conceptual preview · Sample data</div>
+<div class="mock-screen">
+<div><strong>Campaign stages</strong><small>2 of 3 complete</small></div>
+<ul><li><code>01</code><span>Audience research</span><b>Complete</b></li><li><code>02</code><span>Campaign outline</span><b>Complete</b></li><li><code>03</code><span>Draft generation</span><b>Paused</b></li></ul></div></div>
+<p class="technologies">NestJS · BullMQ · pgvector · Redis</p><a class="visit" href="https://simbel.ai/">Visit Simbel AI ↗</a>
+<a aria-label="Project page for Simbel AI" class="visit" href="projects/simbel/index.html" style="display:block;width:fit-content;margin-top:10px">Project page →</a><button class="copy-project" data-project="simbel">Copy project link ↗</button></div></article><article class="record" id="autodrop"><div class="record-cover"><div class="record-title"><div class="record-heading"><span class="mark">P-04</span><span>Commerce / Integrations</span></div><h3>Auto Drop</h3><p class="subtitle">Reliable supplier and storefront sync</p></div><img alt="" class="case-art" decoding="async" height="540" loading="lazy" src="assets/autodrop-c5dc63e5c7.webp" width="540"/><svg aria-hidden="true" class="waves" preserveaspectratio="none" viewbox="0 0 980 135"><path d="M0 60 C160 140 240 -60 425 65 S680 90 980 15"></path><path d="M0 61 C160 136 240 -52 425 66 S680 84 980 20"></path><path d="M0 62 C160 132 240 -44 425 67 S680 78 980 25"></path><path d="M0 63 C160 128 240 -36 425 68 S680 72 980 30"></path><path d="M0 64 C160 124 240 -28 425 69 S680 66 980 35"></path><path d="M0 65 C160 120 240 -20 425 70 S680 60 980 40"></path><path d="M0 66 C160 116 240 -12 425 71 S680 54 980 45"></path><path d="M0 67 C160 112 240 -4 425 72 S680 48 980 50"></path><path d="M0 68 C160 108 240 4 425 73 S680 42 980 55"></path><path d="M0 69 C160 104 240 12 425 74 S680 36 980 60"></path><path d="M0 70 C160 100 240 20 425 75 S680 30 980 65"></path><path d="M0 71 C160 96 240 28 425 76 S680 24 980 70"></path><path d="M0 72 C160 92 240 36 425 77 S680 18 980 75"></path><path d="M0 73 C160 88 240 44 425 78 S680 12 980 80"></path><path d="M0 74 C160 84 240 52 425 79 S680 6 980 85"></path><path d="M0 75 C160 80 240 60 425 80 S680 0 980 90"></path><path d="M0 76 C160 76 240 68 425 81 S680 -6 980 95"></path><path d="M0 77 C160 72 240 76 425 82 S680 -12 980 100"></path><path d="M0 78 C160 68 240 84 425 83 S680 -18 980 105"></path></svg><div aria-hidden="true" class="project-fx"><i></i><i></i><i></i></div></div><div aria-label="Auto Drop views" class="view-picker" role="group"><button aria-controls="autodrop-view-0" aria-pressed="true" type="button">Overview</button><button aria-controls="autodrop-view-1" aria-pressed="false" type="button">Architecture</button><button aria-controls="autodrop-view-2" aria-pressed="false" type="button">Product preview</button></div><div class="case-content"><div class="view-panel" id="autodrop-view-0"><p>I owned four supplier and storefront integrations for a year. AliExpress lacked webhooks, so I used rate-limited polling to keep catalogs, prices, and stock current.</p><dl class="metrics"><div><dt>Provider APIs</dt><dd>4</dd></div><div><dt>Sign-in after hash migration</dt><dd>&lt;1s</dd></div></dl></div><div class="view-panel" hidden="" id="autodrop-view-1"><ol class="architecture-map"><li>AliExpress</li><li>Rate-limited polling</li><li>Catalog updates</li></ol><div class="case-flow">
+<div aria-label="Explore the engineering decisions" role="group"><button aria-controls="autodrop-step-0" aria-pressed="true" type="button"><span>Challenge</span>Store token</button><button aria-controls="autodrop-step-1" aria-pressed="false" type="button"><span>Decision</span>Database lock</button><button aria-controls="autodrop-step-2" aria-pressed="false" type="button"><span>Result</span>Safe refresh</button></div>
+<div aria-live="polite"><p id="autodrop-step-0">Multiple app instances could try to refresh the same store token at the same time.</p><p hidden="" id="autodrop-step-1">I put the refresh behind a database lock so competing instances had to wait their turn.</p><p hidden="" id="autodrop-step-2">Only one instance can refresh the store credentials at a time.</p></div>
+</div><details class="engineering-notes"><summary>Engineering notes</summary><p>Multiple app instances could refresh the same store token at once. Serializing refreshes with a database lock protected the credentials.</p></details></div><div class="view-panel" hidden="" id="autodrop-view-2"><div class="mock-label">Conceptual preview · Sample data</div>
+<div class="mock-screen">
+<div><strong>Catalog sync</strong><small>3 products</small></div>
+<ul><li><code>SKU 201</code><span>Travel pouch</span><b>Synced</b></li><li><code>SKU 202</code><span>Canvas tote</span><b>Synced</b></li><li><code>SKU 203</code><span>Weekend bag</span><b>Queued</b></li></ul></div></div>
+<p class="technologies">Node.js · MongoDB · Webhooks · WebSockets</p><div class="case-links"><a class="visit" href="case-studies/auto-drop-sign-in/index.html">How I cut sign-in from ~6 seconds to under 1 →</a><a class="visit" href="https://autodrop.me/">Visit Auto Drop ↗</a></div>
+<a aria-label="Project page for Auto Drop" class="visit" href="projects/autodrop/index.html" style="display:block;width:fit-content;margin-top:10px">Project page →</a><button class="copy-project" data-project="autodrop">Copy project link ↗</button></div></article><article class="record" id="masrmart"><div class="record-cover"><div class="record-title"><div class="record-heading"><span class="mark">P-05</span><span>Marketplace / Side project</span></div><h3>MasrMart</h3><p class="subtitle">Storefronts and seller payouts</p></div><img alt="" class="case-art" decoding="async" height="540" loading="lazy" src="assets/masrmart-f818c431a5.webp" width="540"/><svg aria-hidden="true" class="waves" preserveaspectratio="none" viewbox="0 0 980 135"><path d="M0 60 C160 140 240 -60 425 65 S680 90 980 15"></path><path d="M0 61 C160 136 240 -52 425 66 S680 84 980 20"></path><path d="M0 62 C160 132 240 -44 425 67 S680 78 980 25"></path><path d="M0 63 C160 128 240 -36 425 68 S680 72 980 30"></path><path d="M0 64 C160 124 240 -28 425 69 S680 66 980 35"></path><path d="M0 65 C160 120 240 -20 425 70 S680 60 980 40"></path><path d="M0 66 C160 116 240 -12 425 71 S680 54 980 45"></path><path d="M0 67 C160 112 240 -4 425 72 S680 48 980 50"></path><path d="M0 68 C160 108 240 4 425 73 S680 42 980 55"></path><path d="M0 69 C160 104 240 12 425 74 S680 36 980 60"></path><path d="M0 70 C160 100 240 20 425 75 S680 30 980 65"></path><path d="M0 71 C160 96 240 28 425 76 S680 24 980 70"></path><path d="M0 72 C160 92 240 36 425 77 S680 18 980 75"></path><path d="M0 73 C160 88 240 44 425 78 S680 12 980 80"></path><path d="M0 74 C160 84 240 52 425 79 S680 6 980 85"></path><path d="M0 75 C160 80 240 60 425 80 S680 0 980 90"></path><path d="M0 76 C160 76 240 68 425 81 S680 -6 980 95"></path><path d="M0 77 C160 72 240 76 425 82 S680 -12 980 100"></path><path d="M0 78 C160 68 240 84 425 83 S680 -18 980 105"></path></svg><div aria-hidden="true" class="project-fx"><i></i><i></i><i></i></div></div><div aria-label="MasrMart views" class="view-picker" role="group"><button aria-controls="masrmart-view-0" aria-pressed="true" type="button">Overview</button><button aria-controls="masrmart-view-1" aria-pressed="false" type="button">Architecture</button><button aria-controls="masrmart-view-2" aria-pressed="false" type="button">Product preview</button></div><div class="case-content"><div class="view-panel" id="masrmart-view-0"><p>I built an Arabic and English marketplace for Egyptian sellers, with individual storefronts, subscriptions, and a ledger for commissions and payouts.</p><dl class="metrics"><div><dt>API routes</dt><dd>452</dd></div><div><dt>Interface languages</dt><dd>2</dd></div></dl></div><div class="view-panel" hidden="" id="masrmart-view-1"><ol class="architecture-map"><li>Checkout price</li><li>Commission ledger</li><li>Seller payout</li></ol><div class="case-flow">
+<div aria-label="Explore the engineering decisions" role="group"><button aria-controls="masrmart-step-0" aria-pressed="true" type="button"><span>Challenge</span>Order</button><button aria-controls="masrmart-step-1" aria-pressed="false" type="button"><span>Decision</span>Ledger</button><button aria-controls="masrmart-step-2" aria-pressed="false" type="button"><span>Result</span>Payout</button></div>
+<div aria-live="polite"><p id="masrmart-step-0">A seller payout needs the price the buyer accepted, even if the listing changes later.</p><p hidden="" id="masrmart-step-1">I saved prices at checkout and coordinated ledger updates with PostgreSQL advisory locks.</p><p hidden="" id="masrmart-step-2">The ledger keeps the original order price available for commission and payout calculations.</p></div>
+</div><details class="engineering-notes"><summary>Engineering notes</summary><p>Order-time price snapshots preserve what a buyer agreed to pay. PostgreSQL advisory locks coordinate ledger updates, while replay checks protect manual payment proofs.</p></details></div><div class="view-panel" hidden="" id="masrmart-view-2"><a class="landing-shot" href="assets/masrmart-public.jpg" rel="noopener" target="_blank">
+<span>Public homepage · Open full size ↗</span>
+<img alt="MasrMart homepage" decoding="async" loading="lazy" src="assets/masrmart-public.jpg"/></a></div>
+<p class="technologies">NestJS · Prisma · PostgreSQL · Next.js</p><a class="visit" href="https://masrmart.com/">Visit MasrMart ↗</a>
+<a aria-label="Project page for MasrMart" class="visit" href="projects/masrmart/index.html" style="display:block;width:fit-content;margin-top:10px">Project page →</a><button class="copy-project" data-project="masrmart">Copy project link ↗</button></div></article><article class="record" id="pupilera"><div class="record-cover"><div class="record-title"><div class="record-heading"><span class="mark">P-06</span><span>Education / Taqdum</span></div><h3>Pupilera Admissions</h3><p class="subtitle">School applications and intake</p></div><img alt="" class="case-art" decoding="async" height="540" loading="lazy" src="assets/pupilera-682d8d5154.webp" width="540"/><svg aria-hidden="true" class="waves" preserveaspectratio="none" viewbox="0 0 980 135"><path d="M0 60 C160 140 240 -60 425 65 S680 90 980 15"></path><path d="M0 61 C160 136 240 -52 425 66 S680 84 980 20"></path><path d="M0 62 C160 132 240 -44 425 67 S680 78 980 25"></path><path d="M0 63 C160 128 240 -36 425 68 S680 72 980 30"></path><path d="M0 64 C160 124 240 -28 425 69 S680 66 980 35"></path><path d="M0 65 C160 120 240 -20 425 70 S680 60 980 40"></path><path d="M0 66 C160 116 240 -12 425 71 S680 54 980 45"></path><path d="M0 67 C160 112 240 -4 425 72 S680 48 980 50"></path><path d="M0 68 C160 108 240 4 425 73 S680 42 980 55"></path><path d="M0 69 C160 104 240 12 425 74 S680 36 980 60"></path><path d="M0 70 C160 100 240 20 425 75 S680 30 980 65"></path><path d="M0 71 C160 96 240 28 425 76 S680 24 980 70"></path><path d="M0 72 C160 92 240 36 425 77 S680 18 980 75"></path><path d="M0 73 C160 88 240 44 425 78 S680 12 980 80"></path><path d="M0 74 C160 84 240 52 425 79 S680 6 980 85"></path><path d="M0 75 C160 80 240 60 425 80 S680 0 980 90"></path><path d="M0 76 C160 76 240 68 425 81 S680 -6 980 95"></path><path d="M0 77 C160 72 240 76 425 82 S680 -12 980 100"></path><path d="M0 78 C160 68 240 84 425 83 S680 -18 980 105"></path></svg><div aria-hidden="true" class="project-fx"><i></i><i></i><i></i></div></div><div aria-label="Pupilera Admissions views" class="view-picker" role="group"><button aria-controls="pupilera-view-0" aria-pressed="true" type="button">Overview</button><button aria-controls="pupilera-view-1" aria-pressed="false" type="button">Architecture</button><button aria-controls="pupilera-view-2" aria-pressed="false" type="button">Product preview</button></div><div class="case-content"><div class="view-panel" id="pupilera-view-0"><p>I built the Admissions backend for families, schools, and platform administrators. It supports school discovery, application review, interviews, and academic-year intake.</p><dl class="metrics"><div><dt>Jest tests passed in release CI</dt><dd>4,250</dd></div><div><dt>API languages</dt><dd>2</dd></div></dl></div><div class="view-panel" hidden="" id="pupilera-view-1"><ol class="architecture-map"><li>School search</li><li>Name normalization</li><li>pg_trgm index</li></ol><div class="case-flow">
+<div aria-label="Explore the engineering decisions" role="group"><button aria-controls="pupilera-step-0" aria-pressed="true" type="button"><span>Challenge</span>School name</button><button aria-controls="pupilera-step-1" aria-pressed="false" type="button"><span>Decision</span>Similarity</button><button aria-controls="pupilera-step-2" aria-pressed="false" type="button"><span>Result</span>Matches</button></div>
+<div aria-live="polite"><p id="pupilera-step-0">Families may misspell a school name when searching in Arabic or English.</p><p hidden="" id="pupilera-step-1">I normalized school names and indexed them with PostgreSQL pg_trgm to compare similar spellings.</p><p hidden="" id="pupilera-step-2">A family can find a school even when its name is not an exact match for the search.</p></div>
+</div><details class="engineering-notes"><summary>Engineering notes</summary><p>I indexed normalized names with PostgreSQL pg_trgm for typo-tolerant Arabic and English search. For release, exact-commit CI gates check migrations and end-to-end workflows against PostgreSQL.</p></details></div><div class="view-panel" hidden="" id="pupilera-view-2"><div class="mock-label">Conceptual preview · Sample data</div>
+<div class="mock-screen">
+<div><strong>Admissions</strong><small>Grade 1 intake</small></div>
+<ul><li><code>APP 012</code><span>Application review</span><b>In review</b></li><li><code>APP 013</code><span>Interview</span><b>Scheduled</b></li><li><code>APP 014</code><span>School decision</span><b>Accepted</b></li></ul></div></div>
+<p class="technologies">NestJS · PostgreSQL · TypeORM</p><a class="visit" href="https://pupilera.com/">Visit Pupilera ↗</a>
+<a aria-label="Project page for Pupilera Admissions" class="visit" href="projects/pupilera/index.html" style="display:block;width:fit-content;margin-top:10px">Project page →</a><button class="copy-project" data-project="pupilera">Copy project link ↗</button></div></article><article class="record" id="cooking"><div class="record-cover"><div class="record-title"><div class="record-heading"><span class="mark">P-07</span><span>Bookings / Taqdum</span></div><h3>The Cooking School</h3><p class="subtitle">Course booking and checkout</p></div><img alt="" class="case-art" decoding="async" height="540" loading="lazy" src="assets/cooking-a5f7ceac72.webp" width="540"/><svg aria-hidden="true" class="waves" preserveaspectratio="none" viewbox="0 0 980 135"><path d="M0 60 C160 140 240 -60 425 65 S680 90 980 15"></path><path d="M0 61 C160 136 240 -52 425 66 S680 84 980 20"></path><path d="M0 62 C160 132 240 -44 425 67 S680 78 980 25"></path><path d="M0 63 C160 128 240 -36 425 68 S680 72 980 30"></path><path d="M0 64 C160 124 240 -28 425 69 S680 66 980 35"></path><path d="M0 65 C160 120 240 -20 425 70 S680 60 980 40"></path><path d="M0 66 C160 116 240 -12 425 71 S680 54 980 45"></path><path d="M0 67 C160 112 240 -4 425 72 S680 48 980 50"></path><path d="M0 68 C160 108 240 4 425 73 S680 42 980 55"></path><path d="M0 69 C160 104 240 12 425 74 S680 36 980 60"></path><path d="M0 70 C160 100 240 20 425 75 S680 30 980 65"></path><path d="M0 71 C160 96 240 28 425 76 S680 24 980 70"></path><path d="M0 72 C160 92 240 36 425 77 S680 18 980 75"></path><path d="M0 73 C160 88 240 44 425 78 S680 12 980 80"></path><path d="M0 74 C160 84 240 52 425 79 S680 6 980 85"></path><path d="M0 75 C160 80 240 60 425 80 S680 0 980 90"></path><path d="M0 76 C160 76 240 68 425 81 S680 -6 980 95"></path><path d="M0 77 C160 72 240 76 425 82 S680 -12 980 100"></path><path d="M0 78 C160 68 240 84 425 83 S680 -18 980 105"></path></svg><div aria-hidden="true" class="project-fx"><i></i><i></i><i></i></div></div><div aria-label="The Cooking School views" class="view-picker" role="group"><button aria-controls="cooking-view-0" aria-pressed="true" type="button">Overview</button><button aria-controls="cooking-view-1" aria-pressed="false" type="button">Architecture</button><button aria-controls="cooking-view-2" aria-pressed="false" type="button">Product preview</button></div><div class="case-content"><div class="view-panel" id="cooking-view-0"><p>I built the backend behind classes and retail sales, from reserving a seat and collecting installments to issuing invoices, refunds, and Arabic certificates.</p><dl class="metrics"><div><dt>HTTP route handlers</dt><dd>329</dd></div><div><dt>Payment gateway</dt><dd>Kashier</dd></div></dl></div><div class="view-panel" hidden="" id="cooking-view-1"><ol class="architecture-map"><li>Seat request</li><li>Row lock</li><li>Availability check</li></ol><div class="case-flow">
+<div aria-label="Explore the engineering decisions" role="group"><button aria-controls="cooking-step-0" aria-pressed="true" type="button"><span>Challenge</span>Two buyers</button><button aria-controls="cooking-step-1" aria-pressed="false" type="button"><span>Decision</span>Row lock</button><button aria-controls="cooking-step-2" aria-pressed="false" type="button"><span>Result</span>One seat</button></div>
+<div aria-live="polite"><p id="cooking-step-0">Two customers can start checkout while the same last seat is still available.</p><p hidden="" id="cooking-step-1">I put the booking conflict check under a database row lock. One checkout waits while the other checks availability.</p><p hidden="" id="cooking-step-2">Both customers cannot pass the availability check for the same seat.</p></div>
+</div><details class="engineering-notes"><summary>Engineering notes</summary><p>I put the booking conflict check under a row lock so two checkouts competing for a place cannot both pass the same check. Signed Kashier webhooks supply payment updates. The backend also handles installments and refunds.</p></details></div><div class="view-panel" hidden="" id="cooking-view-2"><div class="mock-label">Conceptual preview · Sample data</div>
+<div class="mock-screen">
+<div><strong>Fresh pasta workshop</strong><small>1 seat reserved</small></div>
+<ul><li><code>10 AM</code><span>Saturday class</span><b>Booked</b></li><li><code>EGP 600</code><span>First installment</span><b>Paid</b></li><li><code>EGP 600</code><span>Balance</span><b>Due</b></li></ul></div></div>
+<p class="technologies">NestJS · MariaDB · Drizzle</p><a class="visit" href="https://thecookingschooleg.com/">Visit The Cooking School ↗</a>
+<a aria-label="Project page for The Cooking School" class="visit" href="projects/cooking/index.html" style="display:block;width:fit-content;margin-top:10px">Project page →</a><button class="copy-project" data-project="cooking">Copy project link ↗</button></div></article></div></div></section><section aria-labelledby="lab-title" class="wrap" id="play">
+<div class="lab-heading"><h2 id="lab-title">Under the <em>hood.</em></h2><span>Interactive simulations</span></div>
+<div aria-label="Choose a simulation" class="lab-switch" role="group">
+<button aria-pressed="true">Booking race</button>
+<button aria-pressed="false">Query batching</button>
+<button aria-pressed="false">Job retries</button>
+<button aria-pressed="false">Tenant isolation</button>
+<button aria-pressed="false">Static analysis</button>
+</div>
+<div class="lab-body">
+<div class="lab-copy">
+<div class="lab-tag"></div>
+<h3></h3>
+<p></p>
+<button class="lab-action"></button>
+</div>
+<div aria-atomic="true" aria-live="polite" class="lab-panel"></div>
+</div>
+</section>
+<section aria-labelledby="source-title" id="source">
+<div class="wrap oss-layout">
+<div class="source-lead">
+<div class="source-label"><svg aria-hidden="true" fill="none" height="19" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="19"><path d="M6 6v12M6 8c0 6 12 2 12 10"></path><circle cx="6" cy="4" r="2.4"></circle><circle cx="6" cy="20" r="2.4"></circle><circle cx="18" cy="20" r="2.4"></circle></svg>Open source</div>
+<h2 id="source-title"><span class="source-count">30 <svg aria-hidden="true" class="strands" fill="none" stroke="url(#thread-color)" stroke-width="1.15" viewbox="0 0 340 180"><defs><lineargradient id="thread-color"><stop stop-color="#8048c5"></stop><stop offset=".56" stop-color="#b25eaf"></stop><stop offset="1" stop-color="#e86427"></stop></lineargradient></defs><path d="M0 16 C95 16 95 165 172 156 S262 18 340 18"></path><path d="M0 19 C95 19 95 160 172 152 S262 21 340 21"></path><path d="M0 22 C95 22 95 155 172 148 S262 24 340 24"></path><path d="M0 25 C95 25 95 150 172 144 S262 27 340 27"></path><path d="M0 28 C95 28 95 145 172 140 S262 30 340 30"></path><path d="M0 31 C95 31 95 140 172 136 S262 33 340 33"></path><path d="M0 34 C95 34 95 135 172 132 S262 36 340 36"></path><path d="M0 37 C95 37 95 130 172 128 S262 39 340 39"></path><path d="M0 40 C95 40 95 125 172 124 S262 42 340 42"></path><path d="M0 43 C95 43 95 120 172 120 S262 45 340 45"></path><path d="M0 46 C95 46 95 115 172 116 S262 48 340 48"></path><path d="M0 49 C95 49 95 110 172 112 S262 51 340 51"></path><path d="M0 52 C95 52 95 105 172 108 S262 54 340 54"></path><path d="M0 55 C95 55 95 100 172 104 S262 57 340 57"></path><path d="M0 58 C95 58 95 95 172 100 S262 60 340 60"></path><path d="M0 61 C95 61 95 90 172 96 S262 63 340 63"></path><path d="M0 64 C95 64 95 85 172 92 S262 66 340 66"></path><path d="M0 67 C95 67 95 80 172 88 S262 69 340 69"></path><path d="M0 70 C95 70 95 75 172 84 S262 72 340 72"></path><path d="M0 73 C95 73 95 70 172 80 S262 75 340 75"></path><path d="M0 76 C95 76 95 65 172 76 S262 78 340 78"></path><path d="M0 79 C95 79 95 60 172 72 S262 81 340 81"></path><path d="M0 82 C95 82 95 55 172 68 S262 84 340 84"></path><path d="M0 85 C95 85 95 50 172 64 S262 87 340 87"></path></svg></span>merged <em>contributions.</em></h2>
+<a class="all-changes" href="contributions/index.html">Browse all contributions →</a>
+</div>
+<div class="source-list">
+<p>I fixed bugs that could silently delete relationships, skip database writes, or lose replies during shutdown.</p>
+<div class="changes"><details><summary class="change">
+<img alt="" height="25" src="contributions/typeorm.png" style="position:relative;border-radius:50%" width="25"/>
+<span class="change-text"><span class="repo">TypeORM</span><small>#12711</small>
+<span class="summary">Preserve many-to-many links during batch saves</span></span>
+<span aria-hidden="true" class="arrow">+</span></summary><div class="pr-note">A batch save could erase links when one record had no relation data loaded. I made the save path distinguish a missing relation from an explicit empty list, so existing junction rows survive. <a href="https://github.com/typeorm/typeorm/pull/12711">Read PR #12711 ↗</a></div></details><details><summary class="change">
+<img alt="" height="25" src="contributions/Automattic.png" style="position:relative;border-radius:50%" width="25"/>
+<span class="change-text"><span class="repo">Mongoose</span><small>#16640</small>
+<span class="summary">Restore pending writes when a transaction retries</span></span>
+<span aria-hidden="true" class="arrow">+</span></summary><div class="pr-note">After an aborted transaction, Mongoose could treat pending writes as already saved. I restored the document state so the next attempt sends those inserts and updates again. <a href="https://github.com/Automattic/mongoose/pull/16640">Read PR #16640 ↗</a></div></details><details><summary class="change">
+<img alt="" height="25" src="contributions/nestjs.png" style="position:relative;border-radius:50%" width="25"/>
+<span class="change-text"><span class="repo">NestJS</span><small>#18535</small>
+<span class="summary">Finish sending Kafka replies before shutdown</span></span>
+<span aria-hidden="true" class="arrow">+</span></summary><div class="pr-note">A shutdown could disconnect the Kafka producer while replies were still in flight. I changed the shutdown order so the server waits for pending replies before disconnecting. <a href="https://github.com/nestjs/nest/pull/18535">Read PR #18535 ↗</a></div></details></div>
+</div>
+</div>
+</section>
+<section class="wrap" id="writing"><div class="section-head"><h2>Writing<em>.</em></h2></div><a class="note-row" href="notes/auto-drop/index.html">
+<span>Auto Drop</span><div><h3>Why the second sign-in was faster</h3><p>A six-second login traced back to a setting stored with each password hash.</p></div><i aria-hidden="true">→</i></a><a class="note-row" href="notes/typeorm/index.html">
+<span>TypeORM</span><div><h3>How a batch save dropped existing links</h3><p>A missing relation and an empty list carried different instructions for the database.</p></div><i aria-hidden="true">→</i></a><a class="note-row" href="notes/playwright/index.html">
+<span>Playwright</span><div><h3>When a failed command returned success</h3><p>A missing config file exposed a mismatch between a warning and the process exit code.</p></div><i aria-hidden="true">→</i></a></section><section class="wrap career" id="career"><div class="section-head"><h2>Experience<em>.</em></h2><a class="textlink" download="Ibrahim-Hafez-CV.pdf" href="assets/Ibrahim-Hafez-CV.pdf">Download CV ↓</a></div>
+<details class="position current">
+<summary>
+<span class="employer">Taqdum</span>
+<span class="period">Oct 2025 — present</span>
+<span class="overview">Sole backend owner for four client products across education, course booking, and retail.</span>
+<span aria-hidden="true" class="expander"></span>
+</summary>
+<div class="job-description">
+<strong>Backend Software Engineer · Contract</strong>
+<p>I built Arabic and English school search that tolerates typos for Pupilera Admissions. For The Cooking School, I used a database row lock to prevent two checkouts from reserving the same seat.</p>
+<ul aria-label="Technologies"><li>NestJS</li><li>PostgreSQL</li><li>MariaDB</li><li>Redis</li></ul>
+</div>
+</details>
+<details class="position">
+<summary>
+<span class="employer">EndahQR</span>
+<span class="period">May — Aug 2026</span>
+<span class="overview">Full-stack delivery for a QR-to-WhatsApp platform with durable queues and a bilingual dashboard.</span>
+<span aria-hidden="true" class="expander"></span>
+</summary>
+<div class="job-description">
+<strong>Full-Stack Developer · Freelance</strong>
+<p>I built a way for passers-by to contact a vehicle owner through a windshield QR code without seeing their phone number. I queued incoming scans and gave administrators a way to retry failed messages.</p>
+<ul aria-label="Technologies"><li>Next.js</li><li>NestJS</li><li>Prisma</li><li>BullMQ</li></ul>
+</div>
+</details>
+<details class="position">
+<summary>
+<span class="employer">Simbel AI</span>
+<span class="period">Jun — Jul 2026</span>
+<span class="overview">Freelance backend engineer for a multi-tenant marketing AI platform.</span>
+<span aria-hidden="true" class="expander"></span>
+</summary>
+<div class="job-description">
+<strong>Backend Software Engineer · Freelance</strong>
+<p>I rebuilt the Python service in NestJS while the original continued serving customers. I tested isolation across organizations and added campaign workers that resume at the last completed stage.</p>
+<ul aria-label="Technologies"><li>NestJS</li><li>BullMQ</li><li>Redis</li><li>pgvector</li></ul>
+</div>
+</details>
+<details class="position">
+<summary>
+<span class="employer">Auto Drop</span>
+<span class="period">Oct 2024 — Oct 2025</span>
+<span class="overview">Backend integrations for Saudi merchants, suppliers, and storefronts.</span>
+<span aria-hidden="true" class="expander"></span>
+</summary>
+<div class="job-description">
+<strong>Backend Software Engineer</strong>
+<p>I connected Salla, Zid, AliExpress and Sobuy. I fixed a race between servers refreshing the same store credentials and cut sign-in time from about six seconds to under one.</p>
+<ul aria-label="Technologies"><li>Node.js</li><li>MongoDB</li><li>WebSockets</li></ul>
+</div>
+</details>
+<details class="position">
+<summary>
+<span class="employer">Nugttah</span>
+<span class="period">Jun 2023 — Mar 2024</span>
+<span class="overview">REST APIs and MongoDB schemas for loyalty points and pickup ordering.</span>
+<span aria-hidden="true" class="expander"></span>
+</summary>
+<div class="job-description">
+<strong>Backend Software Engineer</strong>
+<p>I designed APIs for a loyalty and pickup platform integrated with Foodics POS. I replaced legacy callbacks with async/await and worked with support to resolve production issues.</p>
+<ul aria-label="Technologies"><li>Node.js</li><li>Hapi.js</li><li>MongoDB</li><li>Mongoose</li></ul>
+</div>
+</details>
+</section>
+</main><footer id="contact"><div class="wrap"><p class="label">EGYPT / REMOTE WITH EU &amp; GULF OVERLAP</p><h2>Let’s build<br/><em>something reliable.</em></h2><div class="reach"><a class="email" href="mailto:ibrahimhafez24@gmail.com">Get in touch ↗</a><button id="copy-mail">Copy email</button></div><span class="address">ibrahimhafez24@gmail.com</span><div aria-hidden="true" class="system-art"><img alt="" decoding="async" height="396" loading="lazy" src="assets/art-344192b73f.webp" width="920"/><i></i><i></i><i></i><i></i></div><div class="foot"><span>Ibrahim Hafez</span><a href="https://github.com/IbrahimHafez1">GitHub ↗</a><a href="https://linkedin.com/in/ibrahim-hafez-923307254">LinkedIn ↗</a><a href="#top">Back to top ↑</a></div></div></footer><dialog aria-labelledby="cv-title" id="resume"><div class="modal-head"><strong id="cv-title">Ibrahim Hafez · CV</strong><button id="savecv">Download PDF ↓</button><button aria-label="Close CV" id="closecv">×</button></div><div class="sheets"><img alt="CV page 1. Download the PDF for selectable text." decoding="async" height="1684" loading="lazy" src="assets/art-fa785eaf19.webp" width="1190"/><img alt="CV page 2. Download the PDF for selectable text." decoding="async" height="1684" loading="lazy" src="assets/art-b86f1fea50.webp" width="1190"/></div></dialog><div id="notice" role="status"></div><script src="assets/portfolio-12020f5313.js"></script><dialog aria-labelledby="brief-name" id="brief">
+<div class="brief-head"><span>Quick overview</span><button aria-label="Close overview" type="button">×</button></div>
+<h2 id="brief-name">Ibrahim <em>Hafez</em></h2>
+<p>Backend Software Engineer</p>
+<dl>
+<dt>Location</dt><dd>Egypt · Remote with EU and Gulf overlap</dd>
+<dt>Core stack</dt><dd>TypeScript, Node.js, NestJS, PostgreSQL</dd>
+<dt>Focus</dt><dd>Multi-tenant SaaS, data integrity and developer tools</dd>
+<dt>Ownership</dt><dd>Four client backends at Taqdum. Founder of Intelladent.</dd>
+<dt>Open source</dt><dd><a href="contributions/index.html">Merged fixes in TypeORM, Mongoose, NestJS and more ↗</a></dd>
+</dl>
+<div class="brief-actions"><a download="" href="assets/Ibrahim-Hafez-CV.pdf">Download CV ↓</a><a href="mailto:ibrahimhafez24@gmail.com">Email me ↗</a><a href="https://github.com/IbrahimHafez1">GitHub ↗</a></div>
+</dialog>
+<script>document.querySelectorAll('.view-picker').forEach(group => {
+  const buttons = group.querySelectorAll('button')
+  buttons.forEach(button => button.addEventListener('click', () => {
+    buttons.forEach(option => {
+      const selected = option === button
+      option.setAttribute('aria-pressed', String(selected))
+      document.getElementById(option.getAttribute('aria-controls')).hidden = !selected
+    })
+  }))
+})
+</script><script>
+(() => {
+  const demo = document.querySelector('#loadwise .lw-demo');
+  const controls = demo.querySelectorAll('button');
+  controls.forEach(control => control.addEventListener('click', () => {
+    for (const button of controls) {
+      const active = button === control;
+      button.setAttribute('aria-pressed', String(active));
+      document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
+    }
+  }));
+})();
+</script>
+<dialog aria-label="Quick navigation" id="jump-menu">
+<div><input aria-label="Find a project or section" autofocus="" placeholder="Find a project or section" type="search"/>
+<button aria-label="Close" type="button">×</button></div>
+<div class="jump-results"></div>
+</dialog>
+<script>;(() => {
+  const tools = document.querySelector('.project-tools')
+  const [previous, next, find] = tools.querySelectorAll('button')
+  const meter = tools.querySelector('.project-meter')
+  const links = [...document.querySelectorAll('#tabs a')]
+  const projects = links.map(link => document.getElementById(link.hash.slice(1)))
+  const markers = projects.map(() => meter.appendChild(document.createElement('i')))
+  const motionAllowed = () => !document.documentElement.classList.contains('paused') && !matchMedia('(prefers-reduced-motion: reduce)').matches
+  let current = -1
+  function updateProject() {
+    const selected = projects.findIndex(project => !project.hidden)
+    if (selected === current || selected < 0) return
+    markers.forEach((marker, index) => marker.classList.toggle('current', index === selected))
+    const outgoing = projects[current]
+    current = selected
+    document.querySelector('.leaving-project')?.remove()
+    if (!outgoing || !motionAllowed()) return
+    const overlay = outgoing.cloneNode(true)
+    overlay.removeAttribute('id')
+    overlay.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'))
+    overlay.inert = true
+    overlay.hidden = false
+    overlay.classList.add('leaving-project')
+    projects[selected].parentNode.append(overlay)
+    overlay.animate([{opacity:1},{opacity:0}], {duration:230,easing:'ease-out'}).onfinish = () => overlay.remove()
+  }
+  const observer = new MutationObserver(updateProject)
+  projects.forEach(project => observer.observe(project, {attributes:true, attributeFilter:['hidden']}))
+  updateProject()
+  tools.hidden = false
+  previous.onclick = () => links[(current + links.length - 1) % links.length].click()
+  next.onclick = () => links[(current + 1) % links.length].click()
+
+  const menu = document.getElementById('jump-menu')
+  const search = menu.querySelector('input')
+  const results = menu.querySelector('.jump-results')
+  const commands = projects.map((project,index) => ({
+    label:project.querySelector('h3').textContent, kind:'Project',
+    run(){
+      links[index].click()
+      links[index].focus({preventScroll:true})
+      document.getElementById('tabs').scrollIntoView({block:'start'})
+    }
+  }))
+  document.querySelectorAll('header nav a').forEach(anchor => {
+    commands.push({label:anchor.textContent.trim(),kind:'Section',run:() => anchor.click()})
+  })
+  function filter() {
+    results.replaceChildren()
+    for (const command of commands) {
+      if (!command.label.toLowerCase().includes(search.value.trim().toLowerCase())) continue
+      const option = document.createElement('button')
+      option.type = 'button'
+      option.textContent = command.label
+      option.appendChild(document.createElement('small')).textContent = command.kind
+      option.onclick = () => { menu.close(); command.run() }
+      results.append(option)
+    }
+    if (!results.children.length) results.textContent = 'No matches'
+    results.scrollTop = 0
+  }
+  find.onclick = () => {
+    search.value = ''
+    filter()
+    menu.showModal()
+    search.focus()
+  }
+  menu.querySelector('button').onclick = () => menu.close()
+  search.oninput = filter
+  if (/Mac|iPhone|iPad/.test(navigator.platform)) find.querySelector('kbd').textContent = '⌘ K'
+  document.addEventListener('keydown', event => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      if (!menu.open && document.querySelector('dialog[open]')) return
+      event.preventDefault()
+      if (!event.repeat) menu.open ? menu.close() : find.click()
+    }
+  })
+  menu.onkeydown = event => {
+    if (event.target === search && event.key === 'Enter') {
+      event.preventDefault()
+      results.firstElementChild?.click()
+    }
+    if (!['ArrowDown','ArrowUp'].includes(event.key)) return
+    event.preventDefault()
+    const options = [search,...results.children]
+    const step = event.key === 'ArrowDown' ? 1 : -1
+    options[(options.indexOf(event.target) + step + options.length) % options.length].focus()
+  }
+  const address = document.querySelector('#contact .address')
+  document.querySelector('#contact .reach').addEventListener('click', event => {
+    if (!event.target.closest('button,a') || !motionAllowed()) return
+    address.animate([{color:'var(--muted)'},{color:'var(--orange)',textShadow:'0 0 14px var(--orange)'},{color:'var(--muted)'}],700)
+  })
+})()
+</script><script>;(() => {
+  const panel=document.getElementById('brief')
+  document.getElementById('overview').onclick=()=>panel.showModal()
+  panel.querySelector('button').onclick=()=>panel.close()
+  panel.addEventListener('click',event=>{
+    if(event.target!==panel)return
+    const bounds=panel.getBoundingClientRect()
+    if(event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom)panel.close()
+  })
+})()
+</script></body></html>

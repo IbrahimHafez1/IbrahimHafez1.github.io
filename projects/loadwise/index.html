@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Loadwise — Ibrahim Hafez</title>
+<meta content="I built Loadwise to catch bugs that are easy to miss in review, from repeated database queries to promises that lose errors. Run npx loadwise check in a project to see each finding at the source line. It also runs as an editor language server, an MCP server for coding agents, and a GitHub Action." name="description"/>
+<meta content="https://ibrahimhafez1.github.io/projects/loadwise/share.jpg" property="og:image"/><meta content="https://ibrahimhafez1.github.io/projects/loadwise/share.jpg" name="twitter:image"/>
+<meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/>
+<meta content="Loadwise by Ibrahim Hafez" property="og:image:alt"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Loadwise", "author": {"@type": "Person", "name": "Ibrahim Hafez", "url": "https://ibrahimhafez1.github.io/"}, "url": "https://ibrahimhafez1.github.io/projects/loadwise/", "description": "I built Loadwise to catch bugs that are easy to miss in review, from repeated database queries to promises that lose errors. Run npx loadwise check in a project to see each finding at the source line. It also runs as an editor language server, an MCP server for coding agents, and a GitHub Action.", "image": "https://ibrahimhafez1.github.io/projects/loadwise/share.jpg"}</script>
+<link href="../project.css" rel="stylesheet"/><script>try{document.documentElement.classList.toggle('light',localStorage.getItem('ibrahim-theme')==='light')}catch{}</script>
+<style>
+html.light{--ink:#fff8f0;--cream:#25122f;--orange:#aa360c;--lilac:#683496;--muted:#544356;--line:#c3acbc}
+.light body{color-scheme:light;background:#fff8f0;color:#25122f}
+.light :is(small,dt,p,code){color:#544356}
+.light :is(main a strong,output,dd,nav a,article a,footer a){color:#683496}
+.light :is(em,h2,small,.technologies,a:hover){color:#aa360c}
+.light :is(input,select){background:#fffdf9;color:#25122f}
+.light .cover img{mix-blend-mode:normal;background:#1a1023;border-radius:18px}
+.light .timing,.light .timing :is(p,small){color:#fff8f0}
+h1,dd,main a{overflow-wrap:anywhere}
+</style>
+<link href="../../favicon.svg" rel="icon" type="image/svg+xml"/><link href="../../favicon.ico" rel="icon" sizes="32x32"/><link href="../../apple-touch-icon.png" rel="apple-touch-icon"/><link href="https://ibrahimhafez1.github.io/projects/loadwise/" rel="canonical"/><meta content="https://ibrahimhafez1.github.io/projects/loadwise/" property="og:url"/><meta content="article" property="og:type"/><meta content="Loadwise — Ibrahim Hafez" property="og:title"/><meta content="I built Loadwise to catch bugs that are easy to miss in review, from repeated database queries to promises that lose errors. Run npx loadwise check in a project to see each finding at the source line. It also runs as an editor language server, an MCP server for coding agents, and a GitHub Action." property="og:description"/><meta content="summary_large_image" name="twitter:card"/></head>
+<body><header><a href="../../index.html"><img alt="" height="32" src="../../favicon.svg" width="32"/>Ibrahim Hafez</a>
+<a href="../../index.html#loadwise">← Portfolio</a></header>
+<main><div class="cover"><div><small>P-02 / Developer tools / Open source</small>
+<h1>Loadwise</h1><p class="subtitle">Local static analysis for JavaScript and TypeScript</p></div>
+<img alt="" height="640" src="../../assets/loadwise-5f33f9ce10.webp" width="640"/></div>
+<div class="intro"><p>I built Loadwise to catch bugs that are easy to miss in review, from repeated database queries to promises that lose errors. Run <code>npx loadwise check</code> in a project to see each finding at the source line. It also runs as an editor language server, an MCP server for coding agents, and a GitHub Action.</p><dl class="metrics"><div><dt>Rules across five checkers</dt><dd>488</dd></div><div><dt>Upstream fixes from its findings</dt><dd>3</dd></div></dl></div>
+<div class="steps"><section><h2>Challenge</h2><p>A failed Playwright server startup could appear successful when Node handled unhandled rejections as warnings.</p></section><section><h2>Decision</h2><p>Loadwise flagged an unhandled promise in the server launcher. I reproduced the failure with a child-process test.</p></section><section><h2>Result</h2><p>Playwright merged the fix. Two more Loadwise findings led to fixes in Outline.</p></section></div>
+<section class="notes"><h2>Engineering notes</h2><p>Loadwise flagged an unhandled promise in Playwright’s server launcher. A child-process test showed why it mattered: under Node’s warning mode, a failed startup could exit successfully. Playwright’s automation reproduced the failure and the fix was merged. Two more findings led Outline to batch its membership lookups and stop blocking the event loop during OAuth.</p>
+<p class="technologies">TypeScript · Node.js · Static analysis</p><nav><a class="visit" href="https://www.npmjs.com/package/loadwise">View Loadwise on npm ↗</a><a class="visit" href="https://github.com/loadwise-dev/loadwise">Source on GitHub ↗</a><a class="visit" href="https://loadwise.mintlify.app/">Documentation ↗</a><a class="visit" href="https://github.com/microsoft/playwright/pull/44451">Playwright fix ↗</a><a class="visit" href="https://github.com/outline/outline/pull/14903">Outline fix ↗</a></nav></section></main>
+<footer><a href="../../index.html#work">All projects</a><a href="../simbel/index.html">Next · Simbel AI →</a></footer></body></html>

@@ -1,0 +1,152 @@
+[
+  {
+    "merged": "2026-12-17T08:20:32Z",
+    "title": "fix: return output parameters by name in array row mode and streams",
+    "url": "https://github.com/tediousjs/node-mssql/pull/1999"
+  },
+  {
+    "merged": "2026-12-16T14:31:23Z",
+    "title": "fix(format): preserve custom escapes around embedded quotes and with quoting disabled",
+    "url": "https://github.com/C2FO/fast-csv/pull/1343"
+  },
+  {
+    "merged": "2026-12-15T20:32:52Z",
+    "title": "fix(slack): await postCard() in runIncidentCommand",
+    "url": "https://github.com/openstatusHQ/openstatus/pull/3215"
+  },
+  {
+    "merged": "2026-12-15T20:13:29Z",
+    "title": "fix(funnels): keep one event from satisfying consecutive steps",
+    "url": "https://github.com/umami-software/umami/pull/4893"
+  },
+  {
+    "merged": "2026-12-15T16:46:32Z",
+    "title": "fix(connection): record model lookup failures in bulkWrite results",
+    "url": "https://github.com/Automattic/mongoose/pull/16807"
+  },
+  {
+    "merged": "2026-12-14T23:55:28Z",
+    "title": "fix(setDefaultsOnInsert): apply sibling defaults for dotted filter paths",
+    "url": "https://github.com/Automattic/mongoose/pull/16835"
+  },
+  {
+    "merged": "2026-12-14T07:03:48Z",
+    "title": "fix(backend): propagate collection parent-tree query errors",
+    "url": "https://github.com/hoppscotch/hoppscotch/pull/6818"
+  },
+  {
+    "merged": "2026-12-13T12:04:28Z",
+    "title": "Preserve escaped spaces in CSS attribute selector values",
+    "url": "https://github.com/prettier/prettier/pull/20748"
+  },
+  {
+    "merged": "2026-12-12T20:50:16Z",
+    "title": "Keep scheduled jobs and their state when merging tasks",
+    "url": "https://github.com/dreamshiftdev/dreamshift/pull/1663"
+  },
+  {
+    "merged": "2026-12-10T04:34:25Z",
+    "title": "fix(toolkit): add timeout to HIBP pwned-password fetch",
+    "url": "https://github.com/logto-io/logto/pull/10174"
+  },
+  {
+    "merged": "2026-12-08T19:24:35Z",
+    "title": "fix(validation): handle pending validators after a synchronous failure",
+    "url": "https://github.com/Automattic/mongoose/pull/16809"
+  },
+  {
+    "merged": "2026-12-08T07:54:38Z",
+    "title": "fix(core): use async pbkdf2 in executeLegacyHash",
+    "url": "https://github.com/logto-io/logto/pull/10175"
+  },
+  {
+    "merged": "2026-12-08T03:08:52Z",
+    "title": "fix(tunnel): ensure file handle is closed in readFile",
+    "url": "https://github.com/logto-io/logto/pull/10173"
+  },
+  {
+    "merged": "2026-11-29T18:21:48Z",
+    "title": "fix(query-builder): do not duplicate a relation's partial select per eager child",
+    "url": "https://github.com/typeorm/typeorm/pull/13007"
+  },
+  {
+    "merged": "2026-11-28T12:05:53Z",
+    "title": "fix(oracle): preserve custom UPDATE RETURNING output binds",
+    "url": "https://github.com/typeorm/typeorm/pull/13080"
+  },
+  {
+    "merged": "2026-11-19T11:57:17Z",
+    "title": "fix: allow unprepare and transaction completion during pool close",
+    "url": "https://github.com/tediousjs/node-mssql/pull/1959"
+  },
+  {
+    "merged": "2026-11-17T07:52:08Z",
+    "title": "fix(microservices): drain pending kafka replies before closing",
+    "url": "https://github.com/nestjs/nest/pull/18535"
+  },
+  {
+    "merged": "2026-11-12T17:13:14Z",
+    "title": "fix(connection): reset document state before retrying after a transient commit error",
+    "url": "https://github.com/Automattic/mongoose/pull/16640"
+  },
+  {
+    "merged": "2026-11-08T21:04:09Z",
+    "title": "fix(cursor): finish destruction after terminal initialization",
+    "url": "https://github.com/Automattic/mongoose/pull/16612"
+  },
+  {
+    "merged": "2026-10-29T19:57:55Z",
+    "title": "fix: await running cron callbacks during shutdown",
+    "url": "https://github.com/nestjs/schedule/pull/2400"
+  },
+  {
+    "merged": "2026-10-21T16:33:53Z",
+    "title": "fix: release database cache runners after failed removals",
+    "url": "https://github.com/typeorm/typeorm/pull/12938"
+  },
+  {
+    "merged": "2026-10-08T05:03:04Z",
+    "title": "fix: release SQL Server query locks after subscriber errors",
+    "url": "https://github.com/typeorm/typeorm/pull/12939"
+  },
+  {
+    "merged": "2026-10-07T20:14:50Z",
+    "title": "fix: read closure-table primary values through column metadata",
+    "url": "https://github.com/typeorm/typeorm/pull/12907"
+  },
+  {
+    "merged": "2026-10-07T19:38:59Z",
+    "title": "fix(cockroachdb): release all query runners before closing pool",
+    "url": "https://github.com/typeorm/typeorm/pull/12891"
+  },
+  {
+    "merged": "2026-10-07T19:03:17Z",
+    "title": "fix(data-source): prevent connection leaks in DataSource.initialize()",
+    "url": "https://github.com/typeorm/typeorm/pull/12704"
+  },
+  {
+    "merged": "2026-10-07T15:36:02Z",
+    "title": "fix(cursor): reject getDriverCursor after initialization errors",
+    "url": "https://github.com/Automattic/mongoose/pull/16563"
+  },
+  {
+    "merged": "2026-10-07T14:59:56Z",
+    "title": "fix(cursor): await driver cleanup when destroying query cursors",
+    "url": "https://github.com/Automattic/mongoose/pull/16562"
+  },
+  {
+    "merged": "2026-10-04T20:06:50Z",
+    "title": "fix: prevent composite primary key collisions during hydration",
+    "url": "https://github.com/typeorm/typeorm/pull/12905"
+  },
+  {
+    "merged": "2026-09-28T19:45:52Z",
+    "title": "fix(model): preserve unsaved documents after ordered bulkSave errors",
+    "url": "https://github.com/Automattic/mongoose/pull/16533"
+  },
+  {
+    "merged": "2026-07-29T08:16:22Z",
+    "title": "fix(persistence): keep many-to-many junction rows when the relation is not loaded",
+    "url": "https://github.com/typeorm/typeorm/pull/12711"
+  }
+]
